@@ -18,7 +18,7 @@ export const art = {
   cali: '/hero/CEIBA DIA 1 202518.jpg',
   consejo: '/journey/consejo.webp',
   cop30: '/journey/cop30.webp',
-  lima: '/journey/crown.png',
+  lima: '/journey/ictc.webp',
   bogota: '/journey/laris/37.webp',
   quito: '/journey/quito.webp',
   tanusas: '/journey/tanusas.webp',
@@ -52,9 +52,8 @@ export const materials: Record<Story, Partial<Record<keyof Copy['links'], string
  * Retratos (192 px, cara centrada) en `public/journey/people/`:
  * - Los del podcast (`episodes.ts`), con su misma procedencia.
  * - Delia Barriga: su foto de perfil en fablabs.io.
- * - Beno Juárez: la foto del artículo de Make sobre él (2014). LinkedIn no deja
- *   leer sus perfiles a un cliente automático: su foto de allí hay que bajarla a mano.
- * Las dos últimas no son de licencia libre: hay que confirmar el permiso.
+ * - Beno Juárez: un fotograma de su vídeo del ICTC (`films.lima`).
+ * La de Delia Barriga no es de licencia libre: hay que confirmar el permiso.
  *
  * Los LinkedIn se buscaron uno a uno. Sin el suyo: Daning Montaño, Quetzal
  * Tzab, Rodrigo Rodríguez (Asociación Civil Sustentar) y Juan David Ferreira
@@ -109,9 +108,19 @@ export const platforms = {
 export const ease = [0.22, 1, 0.36, 1] as const;
 
 /**
- * El vídeo de una parada, sacado de la galería (`page.tsx`): en producción del
- * bucket, en local de `public/img`. La ficha enseña su portada y lo abre a
- * pantalla completa (`Film`).
+ * El vídeo de una parada, que junta `page.tsx`: de la galería (en producción
+ * del bucket, en local de `public/img`) o de `films`. La ficha enseña su
+ * portada y lo abre a pantalla completa (`Film`); `vertical` la pone en vertical.
  */
-export type Video = { src: string; poster: string; title: string };
+export type Video = { src: string; poster: string; title: string; vertical?: boolean };
 export type Videos = Partial<Record<Stop, Video>>;
+
+/**
+ * Los vídeos que no salen de la galería: viven en `public/journey/film`,
+ * recodificados para la web (720 × 1280, H.264, unos 8 MB). Su título va en el
+ * diccionario (`film.titles`) y `page.tsx` los junta con los de la galería.
+ */
+export const films = {
+  // Beno Juárez (REGEN) en el ICTC. Su portada es el fotograma del segundo 4.
+  lima: { src: '/journey/film/ictc-beno-juarez.mp4', poster: '/journey/film/ictc-beno-juarez.webp', vertical: true },
+} satisfies Partial<Record<Stop, Omit<Video, 'title'>>>;

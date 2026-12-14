@@ -13,6 +13,8 @@
   color: var(--journey-white);
   cursor: pointer;
 }
+/* Un vídeo vertical se enseña vertical: más estrecho, con la proporción del móvil. */
+.poster[data-vertical] { width: min(340px, 72%); aspect-ratio: 9 / 16; }
 .poster img {
   position: absolute;
   inset: 0;
@@ -98,7 +100,14 @@
   background: var(--journey-forest);
   font-family: var(--host), sans-serif;
 }
+/*
+ * Fijado a la capa y no como hijo de la rejilla: ahí su `height: 100%` no se
+ * resuelve (la fila mide lo que el vídeo), y uno vertical salía a todo el ancho
+ * y desbordaba por arriba y por abajo.
+ */
 .video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;

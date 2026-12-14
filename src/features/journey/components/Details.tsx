@@ -16,7 +16,6 @@ type Props = { locale: Locale; story: Chapter; copy: Copy; close: () => void; vi
 const extra: Partial<Record<Chapter, string>> = {
   cali: '/journey/podcast.jpg',
   cop30: '/journey/cop30-red.webp',
-  lima: '/journey/foliage.png',
   bogota: '/journey/laris/49.webp',
   quito: '/journey/get.webp',
   tanusas: '/journey/evening.webp',

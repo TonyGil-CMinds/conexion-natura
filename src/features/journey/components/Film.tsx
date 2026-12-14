@@ -29,7 +29,8 @@ export function Film({ video, copy }: Props) {
 
   return (
     <>
-      <button ref={trigger} type="button" className={s.poster} aria-haspopup="dialog" onClick={() => setOpen(true)}>
+      <button ref={trigger} type="button" className={s.poster} aria-haspopup="dialog" onClick={() => setOpen(true)}
+        data-vertical={video.vertical || undefined}>
         {/* eslint-disable-next-line @next/next/no-img-element -- la portada viene de la galería (el bucket, por el mismo dominio) y no pasa por el optimizador */}
         <img src={video.poster} alt="" loading="lazy" decoding="async" />
         <span className={s.cue}><Icon name="play" size={22} /></span>
