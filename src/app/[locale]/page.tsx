@@ -9,9 +9,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const t = getDictionary(locale);
 
   // El vídeo de Quito es el de su álbum de la galería: el mismo archivo y la misma portada.
-  // El de Lima no está en la galería: vive en `public` (`films`).
+  // Los de Cali (YouTube) y Lima no están en la galería: van en `films`.
   const recap = (await loadGallery()).quito.find((item) => item.video);
   const videos = {
+    cali: { ...films.cali, title: t.journey.film.titles.cali },
     lima: { ...films.lima, title: t.journey.film.titles.lima },
     ...(recap?.video && { quito: { src: recap.video, poster: recap.preview, title: t.journey.film.titles.quito } }),
   };

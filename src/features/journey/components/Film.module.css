@@ -114,6 +114,26 @@
   background: var(--journey-forest);
   cursor: pointer;
 }
+/*
+ * El de YouTube va bajo la fila del título y nada le pisa: sus condiciones no
+ * dejan taparlo. Se ajusta en 16:9 al hueco que quede, por ancho o por alto.
+ */
+.embed {
+  --gap: clamp(12px, 3vw, 36px);
+  position: absolute;
+  inset: calc(var(--gap) * 2 + clamp(46px, 4vw, 58px)) clamp(12px, 3vw, 40px) var(--gap);
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.embed iframe {
+  width: min(100cqw, 100cqh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 18px;
+  background: var(--journey-deep);
+}
+
 .overlay[data-idle='true'] { cursor: none; }
 .overlay[data-idle='true'] .video { cursor: none; }
 

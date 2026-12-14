@@ -104,7 +104,9 @@ export const journeyEs = {
   film: {
     watch: 'Ver video', play: 'Reproducir', pause: 'Pausar', mute: 'Silenciar', unmute: 'Activar sonido',
     close: 'Cerrar el video', seek: 'Posición del video',
-    titles: { quito: 'Recap · CEIBA Welcome to Quito', lima: 'Beno Juárez en el ICTC 2026' },
+    titles: {
+      cali: 'Recap · CEIBA Cali 2025', quito: 'Recap · CEIBA Welcome to Quito', lima: 'Beno Juárez en el ICTC 2026',
+    },
   },
   podcast: {
     label: 'Podcast · Temporada 1', title: 'Somos Raíces',
