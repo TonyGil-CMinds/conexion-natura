@@ -34,6 +34,8 @@ export const journeyEs = {
     speakers: 'Ponentes',
     community: 'Conoce la comunidad de CEIBA',
   },
+  // Rótulo de los chips de personas de una parada (`crews` en la configuración).
+  crews: { speakers: 'Ponentes', voices: 'Protagonistas' },
   stops: {
     cali: {
       place: 'Cali', country: 'Colombia', date: '30 sep – 3 oct 2025', event: 'El origen de CEIBA',
@@ -50,19 +52,6 @@ export const journeyEs = {
         'En la Zona Verde de la COP30 presentamos el Consejo CEIBA y lanzamos la Red CEIBA, una comunidad de práctica abierta a quienes trabajan en innovación e inversión para la biodiversidad y el capital natural. Mostramos soluciones bioculturales nacidas en las comunidades, mecanismos de financiamiento pioneros y tecnologías con propósito. La sesión cerró con un encuentro guiado por integrantes del Consejo.',
         'Al día siguiente, un diálogo exploró cómo la inteligencia artificial, cuando parte del contexto y de la responsabilidad, y las colaboraciones bioculturales pueden escalar el impacto positivo para la naturaleza. Lo ancló la mirada de una lideresa indígena sobre la soberanía de los datos, el consentimiento libre, previo e informado en los negocios y los beneficios financieros ligados a la naturaleza.',
       ],
-      // Las dos sesiones, con quién estuvo en cada una: `Details` las pinta bajo el texto.
-      sessions: [
-        {
-          when: '18 nov · Carpa del BID, Zona Verde',
-          title: 'CEIBA: innovación e inversión para la biodiversidad y el capital natural en América Latina y el Caribe',
-          people: 'Presentó Constanza Gómez Mont (NaturaTech LAC), con Josefina Klinger (Mano Cambiada), Rodrigo Rodríguez, Lola Cabnal (Consejo de Mujeres Indígenas y Biodiversidad) y Juan David (Latimpacto) como coanfitriones.',
-        },
-        {
-          when: '19 nov · Pabellón del BID, Zona Verde',
-          title: 'IA para la biodiversidad y nuevos códigos para la bioeconomía',
-          people: 'Con Constanza Gómez Mont (NaturaTech LAC), César Buenadicha (BID Lab), Lola Cabnal (Consejo de Mujeres Indígenas y Biodiversidad), Edwin Gómez Medrano (IA GROSS), Anna Aranha (Quintessa) y WarīNkwī Flores (Kinray Hub).',
-        },
-      ],
     },
     lima: {
       place: 'Lima', country: 'Perú', date: '17–20 feb 2026', event: 'ICTC · Tecnología para la conservación',
@@ -71,7 +60,6 @@ export const journeyEs = {
         'En la primera Conferencia Internacional sobre Tecnología para la Conservación (ICTC), CEIBA patrocinó el encuentro y conectó a quienes desarrollan tecnología con quienes cuidan los territorios.',
         'En cuatro sesiones, integrantes del Consejo CEIBA exploraron cómo la gobernanza local y los saberes bioculturales pueden guiar la innovación para la biodiversidad y el capital natural.',
       ],
-      speakers: 'Lola Cabnal, Warīnkwī Flores, Daning Montaño, Quetzal Tzab, Beno Juárez y Delia Barriga.',
     },
     bogota: {
       place: 'Bogotá', country: 'Colombia', date: '12–14 may 2026', event: 'LARIS · Alianzas regionales',

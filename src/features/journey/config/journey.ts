@@ -44,6 +44,59 @@ export const materials: Record<Story, Partial<Record<keyof Copy['links'], string
   tanusas: { gallery: '/galeria?album=tanusas', gathering: '/tanusas', agenda: '/tanusas/agenda' },
 };
 
+/**
+ * Quienes estuvieron en una parada: su chip lleva retrato, nombre y LinkedIn.
+ * Sin retrato, sus iniciales; sin LinkedIn, el chip no enlaza. Cada persona se
+ * define una vez y las paradas la citan: varias repiten.
+ *
+ * Retratos (192 px, cara centrada) en `public/journey/people/`:
+ * - Los del podcast (`episodes.ts`), con su misma procedencia.
+ * - Delia Barriga: su foto de perfil en fablabs.io.
+ * - Beno Juárez: la foto del artículo de Make sobre él (2014). LinkedIn no deja
+ *   leer sus perfiles a un cliente automático: su foto de allí hay que bajarla a mano.
+ * Las dos últimas no son de licencia libre: hay que confirmar el permiso.
+ *
+ * Los LinkedIn se buscaron uno a uno. Sin el suyo: Daning Montaño, Quetzal
+ * Tzab, Rodrigo Rodríguez y Juan David (Latimpacto). El de Edwin Gómez Medrano
+ * es el que lleva su nombre completo, Edwin Alexander, y está por confirmar.
+ */
+export type Person = { name: string; photo?: string; linkedin?: string };
+
+const photo = (id: string) => `/journey/people/${id}.webp`;
+const linkedin = (handle: string) => `https://www.linkedin.com/in/${handle}/`;
+
+const people = {
+  gomezMont: { name: 'Constanza Gómez Mont', photo: photo('constanza-gomez-mont'), linkedin: linkedin('constanzagomezmont') },
+  klinger: { name: 'Josefina Klinger', photo: photo('josefina-klinger'), linkedin: linkedin('josefina-klinger-4aab69194') },
+  rodriguez: { name: 'Rodrigo Rodríguez' },
+  cabnal: { name: 'Lola Cabnal', photo: photo('lola-cabnal'), linkedin: linkedin('lola-cabnal-17063660') },
+  juanDavid: { name: 'Juan David' },
+  buenadicha: { name: 'César Buenadicha', linkedin: linkedin('c%C3%A9sar-buenadicha-0521a810') },
+  gomezMedrano: { name: 'Edwin Gómez Medrano', linkedin: linkedin('edwin-alexander-g%C3%B3mez-medrano-978426213') },
+  aranha: { name: 'Anna Aranha', linkedin: linkedin('anna-de-souza-aranha') },
+  flores: { name: 'WarīNkwī Flores', photo: photo('warinkwi-flores'), linkedin: linkedin('wariflores') },
+  montano: { name: 'Daning Montaño' },
+  tzab: { name: 'Quetzal Tzab', photo: photo('quetzal-tzab') },
+  juarez: { name: 'Beno Juárez', photo: photo('beno-juarez'), linkedin: linkedin('benojuarez') },
+  barriga: { name: 'Delia Barriga', photo: photo('delia-barriga'), linkedin: linkedin('deliabarriga') },
+} satisfies Record<string, Person>;
+
+/** `label` es la clave de su rótulo en el diccionario (`crews`). */
+export type Crew = { label: 'speakers' | 'voices'; people: Person[] };
+
+export const crews: Partial<Record<Stop, Crew>> = {
+  // Las dos sesiones de la Zona Verde, sin repetir a quien estuvo en ambas.
+  cop30: {
+    label: 'voices',
+    people: [people.gomezMont, people.klinger, people.rodriguez, people.cabnal, people.juanDavid,
+      people.buenadicha, people.gomezMedrano, people.aranha, people.flores],
+  },
+  lima: {
+    label: 'speakers',
+    people: [people.cabnal, people.flores, people.montano, people.tzab, people.juarez, people.barriga],
+  },
+};
+
 export const platforms = {
   Spotify: 'https://open.spotify.com/show/4CVU6cnk89BtO08F7ZTPnK',
   'Apple Podcasts': 'https://podcasts.apple.com/mx/podcast/somos-ra%C3%ADces/id1870408908',

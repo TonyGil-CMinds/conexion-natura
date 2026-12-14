@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 import { localePath, type Locale } from '@/i18n';
-import { art, ease, isMilestone, materials, stopOf, type Chapter, type Copy, type Video } from '../config/journey';
+import { art, crews, ease, isMilestone, materials, stopOf, type Chapter, type Copy, type Person, type Video } from '../config/journey';
 import { Film } from './Film';
 import { Icon } from './Icon';
 import { SocialIcon } from './SocialIcon';
@@ -28,6 +28,7 @@ export function Details({ locale, story, copy, close, video }: Props) {
   const stop = isMilestone(story) ? copy.milestones[story] : copy.stops[story];
   const [first, ...rest] = stop.paragraphs;
   const links = Object.entries(materials[story]);
+  const crew = isMilestone(story) ? undefined : crews[story];
   const reduced = useReducedMotion();
   const cover = useRef<HTMLSpanElement>(null);
   const [coverInView, setCoverInView] = useState(true);
@@ -83,16 +84,10 @@ export function Details({ locale, story, copy, close, video }: Props) {
         {rest.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         {/* El vídeo va tras el texto del encuentro que cuenta (en Quito, el cóctel del Jardín Botánico). */}
         {video && <Film video={video} copy={copy.film} />}
-        {story === 'lima' && <p><strong>{copy.links.speakers}</strong><br />{copy.stops.lima.speakers}</p>}
-        {story === 'cop30' && <ul className={s.sessions}>
-          {copy.stops.cop30.sessions.map((session) => (
-            <li key={session.title}>
-              <span>{session.when}</span>
-              <strong>{session.title}</strong>
-              <p>{session.people}</p>
-            </li>
-          ))}
-        </ul>}
+        {crew && <div className={s.people}>
+          <strong>{copy.crews[crew.label]}</strong>
+          <ul>{crew.people.map((person) => <li key={person.name}><Chip person={person} /></li>)}</ul>
+        </div>}
         {links.length > 0 && <div className={s.links}>
           {links.map(([key, href]) => {
             const label = copy.links[key as keyof Copy['links']];
@@ -109,4 +104,18 @@ export function Details({ locale, story, copy, close, video }: Props) {
       </motion.div>
     </article>
   );
+}
+
+/** Retrato, nombre y LinkedIn: el chip entero enlaza al perfil, y su icono es de donde nace el relleno. */
+function Chip({ person: { name, photo, linkedin } }: { person: Person }) {
+  const content = <>
+    <span className={s.avatar} aria-hidden="true">
+      {photo ? <Image src={photo} alt="" width={96} height={96} /> : name.split(' ').slice(0, 2).map((word) => word[0]).join('')}
+    </span>
+    {name}
+    {linkedin && <FillIcon><SocialIcon name="LinkedIn" size={15} /></FillIcon>}
+  </>;
+  return linkedin
+    ? <a className={`${s.chip} ${fill}`} href={linkedin} target="_blank" rel="noreferrer" aria-label={`${name} · LinkedIn`}>{content}</a>
+    : <span className={s.chip}>{content}</span>;
 }

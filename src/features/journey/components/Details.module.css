@@ -88,12 +88,43 @@
   border-radius: 22px;
 }
 .extra[data-story='cali'] { width: min(320px, 75%); aspect-ratio: 1; }
-/* Las sesiones de un encuentro con varias: cuándo, cuál y quién estuvo. */
-.sessions { display: grid; gap: 1.6em; margin: 2.6em 0 0; padding: 0; list-style: none; text-align: left; }
-.sessions li { padding-left: 1em; border-left: 2px solid var(--color-lime); }
-.sessions span { display: block; font-size: .8em; color: var(--journey-slate); }
-.sessions strong { display: block; margin: .2em 0 .35em; font-weight: 600; line-height: 1.35; text-wrap: balance; }
-.sessions p { margin: 0; font-size: .9em; line-height: 1.55; }
+/* Ponentes: un chip por persona, con su retrato en círculo. */
+.people { margin: 1.3em auto 0; text-align: left; }
+.people > strong { display: block; margin-bottom: .7em; }
+.people ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 16px 5px 5px;
+  border-radius: 99px;
+  font-size: .85em;
+  font-weight: 560;
+  line-height: 1.2;
+  color: var(--journey-deep);
+  background: var(--journey-cloud);
+  /* Al pasar el puntero se rellena de oscuro desde el icono de LinkedIn (`Fill`). */
+  --fill: var(--journey-deep);
+  --fill-ink: var(--color-lime);
+}
+.chip svg, .chip [data-fill-icon] > span { color: var(--journey-green); }
+a.chip:hover svg, a.chip:hover [data-fill-icon] > span, a.chip:focus-visible [data-fill-icon] > span { color: inherit; }
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.4em;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  font: 600 .8em/1 var(--outfit), sans-serif;
+  letter-spacing: .02em;
+  color: var(--color-lime);
+  background: var(--journey-green);
+}
+/* Los recortes del podcast vienen sin fondo: el lima es el de sus píldoras. */
+.avatar:has(img) { background: var(--color-lime); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 3rem auto 0; justify-content: center; }
 .links a {
   display: inline-flex;

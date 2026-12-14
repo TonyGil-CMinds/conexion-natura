@@ -34,6 +34,8 @@ export const journeyEn = {
     speakers: 'Speakers',
     community: 'Meet the CEIBA community',
   },
+  // Heading of a stop's people chips (`crews` in the config).
+  crews: { speakers: 'Speakers', voices: 'Leading voices' },
   stops: {
     cali: {
       place: 'Cali', country: 'Colombia', date: '30 Sep – 3 Oct 2025', event: 'The origins of CEIBA',
@@ -50,18 +52,6 @@ export const journeyEn = {
         'In the COP30 Green Zone we introduced the CEIBA Council and launched the CEIBA Network, an open community of practice for everyone working on innovation and investment for biodiversity and natural capital. We showcased community-rooted biocultural solutions, pioneering finance mechanisms and purpose-driven technologies. The session closed with a networking gathering co-hosted by Council members.',
         'The next day, a dialogue explored how AI rooted in context and responsibility, together with biocultural collaborations, can scale nature-positive impact. It was anchored by an Indigenous leader’s perspective on data sovereignty, free, prior and informed consent in business, and nature-related financial benefits.',
       ],
-      sessions: [
-        {
-          when: '18 Nov · IDB Tent, Green Zone',
-          title: 'CEIBA: Innovation and Investment for Biodiversity and Natural Capital in Latin America and the Caribbean',
-          people: 'Hosted by Constanza Gómez Mont (NaturaTech LAC), with Josefina Klinger (Mano Cambiada), Rodrigo Rodríguez, Lola Cabnal (Council of Indigenous Women and Biodiversity) and Juan David (Latimpacto) as co-hosts.',
-        },
-        {
-          when: '19 Nov · IDB Pavilion, Green Zone',
-          title: 'AI for Biodiversity and New Codes for the Bioeconomy',
-          people: 'With Constanza Gómez Mont (NaturaTech LAC), César Buenadicha (IDB Lab), Lola Cabnal (Council of Indigenous Women and Biodiversity), Edwin Gómez Medrano (IA GROSS), Anna Aranha (Quintessa) and WarīNkwī Flores (Kinray Hub).',
-        },
-      ],
     },
     lima: {
       place: 'Lima', country: 'Peru', date: '17–20 Feb 2026', event: 'ICTC · Conservation technology',
@@ -70,7 +60,6 @@ export const journeyEn = {
         'At the first International Conference on Technology for Conservation (ICTC), CEIBA sponsored the event and connected technology developers with people caring for the land.',
         'Across four sessions, CEIBA Council members explored how local governance and biocultural knowledge can guide innovation for biodiversity and natural capital.',
       ],
-      speakers: 'Lola Cabnal, Warīnkwī Flores, Daning Montaño, Quetzal Tzab, Beno Juárez and Delia Barriga.',
     },
     bogota: {
       place: 'Bogotá', country: 'Colombia', date: '12–14 May 2026', event: 'LARIS · Regional partnerships',
