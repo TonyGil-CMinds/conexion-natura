@@ -54,11 +54,12 @@ export const journeyEs = {
       ],
     },
     lima: {
-      place: 'Lima', country: 'Perú', date: '17–20 feb 2026', event: 'ICTC · Tecnología para la conservación',
+      place: 'Lima', country: 'Perú', date: '18–20 feb 2026', event: 'ICTC · Tecnología para la conservación',
       title: '¿Quién decide cómo usar la tecnología?',
       paragraphs: [
-        'En la primera Conferencia Internacional sobre Tecnología para la Conservación (ICTC), CEIBA patrocinó el encuentro y conectó a quienes desarrollan tecnología con quienes cuidan los territorios.',
-        'En cuatro sesiones, integrantes del Consejo CEIBA exploraron cómo la gobernanza local y los saberes bioculturales pueden guiar la innovación para la biodiversidad y el capital natural.',
+        'La International Conservation Technology Conference (ICTC), de WILDLABS, la comunidad global de tecnología para la conservación, reunió a investigadores, tecnólogos, organizaciones de conservación, financiadores y comunidades para debatir cómo la innovación puede generar un impacto real en la biodiversidad.',
+        'Desde NaturaTech LAC, anfitriona de la comunidad CEIBA, llevamos una visión latinoamericana con una keynote, tres círculos de diálogo y un taller práctico en torno a tres ejes: tecnología con propósito, nuevas arquitecturas de gobernanza y un enfoque biocultural.',
+        'Pusimos en el centro del debate las soluciones que nacen en el territorio, con las comunidades como co-creadoras y no como beneficiarias.',
       ],
     },
     bogota: {

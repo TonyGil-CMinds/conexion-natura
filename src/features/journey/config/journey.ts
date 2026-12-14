@@ -57,8 +57,12 @@ export const materials: Record<Story, Partial<Record<keyof Copy['links'], string
  * Las dos últimas no son de licencia libre: hay que confirmar el permiso.
  *
  * Los LinkedIn se buscaron uno a uno. Sin el suyo: Daning Montaño, Quetzal
- * Tzab, Rodrigo Rodríguez y Juan David (Latimpacto). El de Edwin Gómez Medrano
- * es el que lleva su nombre completo, Edwin Alexander, y está por confirmar.
+ * Tzab, Rodrigo Rodríguez (Asociación Civil Sustentar) y Juan David Ferreira
+ * (Latimpacto). El de Edwin Gómez Medrano es el de su nombre completo, Edwin
+ * Alexander, que la lista del Consejo confirma como el de IA-GROS.
+ *
+ * COP30 cita solo a integrantes del Consejo CEIBA (la lista de Mailchimp del
+ * Consejo); Lima, a sus ponentes, que pueden no serlo: Daning Montaño no lo es.
  */
 export type Person = { name: string; photo?: string; linkedin?: string };
 
@@ -70,10 +74,9 @@ const people = {
   klinger: { name: 'Josefina Klinger', photo: photo('josefina-klinger'), linkedin: linkedin('josefina-klinger-4aab69194') },
   rodriguez: { name: 'Rodrigo Rodríguez' },
   cabnal: { name: 'Lola Cabnal', photo: photo('lola-cabnal'), linkedin: linkedin('lola-cabnal-17063660') },
-  juanDavid: { name: 'Juan David' },
+  ferreira: { name: 'Juan David Ferreira' },
   buenadicha: { name: 'César Buenadicha', linkedin: linkedin('c%C3%A9sar-buenadicha-0521a810') },
   gomezMedrano: { name: 'Edwin Gómez Medrano', linkedin: linkedin('edwin-alexander-g%C3%B3mez-medrano-978426213') },
-  aranha: { name: 'Anna Aranha', linkedin: linkedin('anna-de-souza-aranha') },
   flores: { name: 'WarīNkwī Flores', photo: photo('warinkwi-flores'), linkedin: linkedin('wariflores') },
   montano: { name: 'Daning Montaño' },
   tzab: { name: 'Quetzal Tzab', photo: photo('quetzal-tzab') },
@@ -85,11 +88,11 @@ const people = {
 export type Crew = { label: 'speakers' | 'voices'; people: Person[] };
 
 export const crews: Partial<Record<Stop, Crew>> = {
-  // Las dos sesiones de la Zona Verde, sin repetir a quien estuvo en ambas.
+  // Quienes del Consejo estuvieron en las dos sesiones de la Zona Verde, sin repetir.
   cop30: {
     label: 'voices',
-    people: [people.gomezMont, people.klinger, people.rodriguez, people.cabnal, people.juanDavid,
-      people.buenadicha, people.gomezMedrano, people.aranha, people.flores],
+    people: [people.gomezMont, people.klinger, people.rodriguez, people.cabnal, people.ferreira,
+      people.buenadicha, people.gomezMedrano, people.flores],
   },
   lima: {
     label: 'speakers',

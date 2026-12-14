@@ -54,11 +54,12 @@ export const journeyEn = {
       ],
     },
     lima: {
-      place: 'Lima', country: 'Peru', date: '17–20 Feb 2026', event: 'ICTC · Conservation technology',
+      place: 'Lima', country: 'Peru', date: '18–20 Feb 2026', event: 'ICTC · Conservation technology',
       title: 'Who decides how technology is used?',
       paragraphs: [
-        'At the first International Conference on Technology for Conservation (ICTC), CEIBA sponsored the event and connected technology developers with people caring for the land.',
-        'Across four sessions, CEIBA Council members explored how local governance and biocultural knowledge can guide innovation for biodiversity and natural capital.',
+        'The International Conservation Technology Conference (ICTC), hosted by WILDLABS, the global conservation technology community, brought together researchers, technologists, conservation organizations, funders and communities to discuss how innovation can create real impact for biodiversity.',
+        'As host of the CEIBA community, NaturaTech LAC brought a Latin American vision through a keynote, three dialogue circles and a hands-on workshop built around three themes: purpose-driven technology, new governance architectures and a biocultural approach.',
+        'We put solutions born in the territories at the center of the debate, with communities as co-creators rather than beneficiaries.',
       ],
     },
     bogota: {
