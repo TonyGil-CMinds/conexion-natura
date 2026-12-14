@@ -425,8 +425,11 @@ y no por la URL pública: «Compartir» descarga la foto en la página, que exig
 la regla del bucket solo abre el PUT. Los originales van directos al bucket con
 `Content-Disposition: attachment`: el atributo `download` no vale entre orígenes.
 
-Qué álbumes se enseñan lo decide `VISIBLE_ALBUMS`. Tanusas está oculto: sigue en
-el bucket y en el índice, y un enlace a él cae en Quito.
+Qué álbumes se enseñan, y en qué orden (por fecha, como la ruta), lo decide
+`VISIBLE_ALBUMS`. Ocultar uno es quitarlo de ahí: sigue en el bucket y en el
+índice, y un enlace a él cae en `DEFAULT_ALBUM` (Quito), que es también el que
+abre `/galeria` sin álbum. Un álbum sin fotos en el índice no sale: COP30 no
+apareció en producción hasta subirlo con `galeria:subir:send`.
 
 Preview y original se emparejan por nombre aproximado (`pairSources`: sin tildes,
 y la preview puede empezar por el nombre del original). Un vídeo lleva un `.mp4`

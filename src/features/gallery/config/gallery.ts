@@ -6,19 +6,25 @@
  * objeto del bucket.
  */
 
-/** Todos los álbumes, en el orden de los botones. El script los sube todos. */
-export const GALLERY_ALBUMS = ['quito', 'tanusas', 'cop30'] as const;
+/** Todos los álbumes del bucket, por fecha. El script los sube todos. */
+export const GALLERY_ALBUMS = ['cop30', 'quito', 'tanusas'] as const;
 
 export type StoredAlbum = (typeof GALLERY_ALBUMS)[number];
 // LARIS viaja con la web, sin modificar el índice ni el proceso de subida a R2.
 export type GalleryAlbum = StoredAlbum | 'laris';
 
 /**
- * Los que se enseñan, en el orden de los botones. Ocultar uno es quitarlo de
- * aquí: sigue en el bucket y en el índice, pero la página no lo pinta ni lo abre
- * por enlace (un enlace a él cae en el primero).
+ * Los que se enseñan, en el orden de los botones: por fecha, como la ruta CEIBA.
+ * Ocultar uno es quitarlo de aquí: sigue en el bucket y en el índice, pero la
+ * página no lo pinta ni lo abre por enlace (un enlace a él cae en `DEFAULT_ALBUM`).
  */
-export const VISIBLE_ALBUMS: readonly GalleryAlbum[] = ['quito', 'tanusas', 'laris', 'cop30'];
+export const VISIBLE_ALBUMS: readonly GalleryAlbum[] = ['cop30', 'laris', 'quito', 'tanusas'];
+
+/**
+ * El que abre `/galeria` sin álbum en la URL (el botón «Galería» de la barra).
+ * No es el primero de los botones: esos van por fecha y este es el de la portada.
+ */
+export const DEFAULT_ALBUM: GalleryAlbum = 'quito';
 
 export function isGalleryAlbum(value: unknown): value is GalleryAlbum {
   return VISIBLE_ALBUMS.some((album) => album === value);

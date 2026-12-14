@@ -1,5 +1,5 @@
 /**
- * La galería de LARIS, Quito y Tanusas, para ver, descargar y
+ * La galería de COP30, LARIS, Quito y Tanusas, para ver, descargar y
  * compartir una a una.
  *
  * Única API pública: la ruta carga las fotos, decide cuál abrir y monta el
