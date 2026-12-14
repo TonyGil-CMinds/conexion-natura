@@ -29,13 +29,18 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const segments = pathname.split('/').filter(Boolean);
   /**
-   * Las rutas con la piel de Quito: la sección, la portada —que la viste desde
-   * que el acto pasó— y la galería. Llevan su barra dentro de este árbol, así
+   * Las rutas con la piel de Quito: la sección y la galería. Llevan su barra dentro de este árbol, así
    * que la entrada va sin desplazamiento —movería la barra con la página— y el
    * fondo es el de la paleta, no el oscuro del sitio, para que el fundido no
    * destelle.
    */
-  const isQuito = segments[1] === 'quito' || segments[1] === 'galeria' || segments.length === 1;
+  const isQuito = segments[1] === 'quito' || segments[1] === 'galeria';
+  /**
+   * Las páginas legales: su fondo es el crema de la lámina, y entran sin
+   * desplazamiento porque sus piezas traen su propia entrada en cascada.
+   */
+  const isLegal = segments[1] === 'privacidad' || segments[1] === 'terminos';
+  const isHome = segments.length === 1;
   const reducedMotion = useReducedMotion();
   const [isExiting, setIsExiting] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -100,12 +105,15 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
   }, [onClick]);
 
   return (
-    <div className={styles.root} data-page-surface={isQuito ? 'quito' : undefined}>
+    <div className={styles.root}
+      data-page-surface={isQuito ? 'quito' : isLegal ? 'legal' : isHome ? 'journey' : undefined}>
       <motion.div
         // La clave cambia con la ruta, y eso es lo que dispara la entrada.
         key={pathname}
-        initial={reducedMotion ? false : { opacity: 0, y: isQuito ? 0 : 10 }}
-        animate={isExiting ? { opacity: 0, y: isQuito || reducedMotion ? 0 : -8 } : { opacity: 1, y: 0 }}
+        initial={isHome ? false : { opacity: 0, y: isQuito || isLegal ? 0 : 10 }}
+        animate={isExiting
+          ? { opacity: 0, y: isQuito || isLegal || isHome || reducedMotion ? 0 : -8 }
+          : { opacity: 1, y: 0 }}
         transition={{
           duration: reducedMotion ? 0 : isExiting ? EXIT_DURATION : ENTER_DURATION,
           ease: EASE_OUT_EXPO,

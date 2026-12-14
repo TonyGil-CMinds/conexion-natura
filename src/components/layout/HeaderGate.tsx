@@ -8,7 +8,7 @@ import { usePathname } from 'next/navigation';
  * Se comparan por el final del camino para no repetir el prefijo de idioma: la
  * micropágina existe en `/es/tanusas` y en `/en/tanusas`.
  */
-const OWN_HEADER = ['/tanusas', '/quito', '/galeria'];
+const OWN_HEADER = ['/tanusas', '/quito', '/galeria', '/privacidad', '/terminos'];
 
 /**
  * Deja pasar la cabecera del sitio salvo en las rutas que traen la suya.
@@ -33,7 +33,7 @@ export function HeaderGate({ children }: { children: React.ReactNode }) {
    * `/es/quito/agenda` se quedaba con las dos cabeceras.
    */
   /**
-   * Y la portada, que viste la piel de Quito y lleva su barra. Es el único
+   * La portada también lleva su propia barra. Es el único
    * camino con un solo segmento: el del idioma.
    */
   const isHome = pathname.split('/').filter(Boolean).length === 1;

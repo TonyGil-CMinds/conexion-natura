@@ -1,0 +1,40 @@
+.wave {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  color: var(--raices-lime);
+  border-radius: 999px;
+}
+.svg { display: block; width: 100%; overflow: visible; }
+.played, .rest, .thumb {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.played, .thumb { stroke: currentColor; }
+.rest { stroke: color-mix(in srgb, var(--journey-sap) 24%, transparent); }
+.stop { fill: currentColor; }
+.thumb { transition: stroke-width .3s var(--ease-out-expo); }
+.wave:hover .thumb, .wave:has(input:active) .thumb { stroke-width: 6; }
+.wave:has(input:disabled) .thumb { stroke: color-mix(in srgb, var(--journey-sap) 40%, transparent); }
+/* El input es el control de verdad: transparente, encima, y con un tirador fino para que el clic caiga donde se ve. */
+.wave input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  appearance: none;
+  background: none;
+}
+.wave input:disabled { cursor: default; }
+.wave input::-webkit-slider-thumb { appearance: none; width: 4px; height: 28px; }
+.wave input::-moz-range-thumb { width: 4px; height: 28px; border: 0; }
+.wave:has(input:focus-visible) {
+  outline: 3px solid var(--journey-mango);
+  outline-offset: 4px;
+}

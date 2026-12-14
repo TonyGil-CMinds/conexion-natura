@@ -1,0 +1,134 @@
+.page {
+  --glass: color-mix(in srgb, var(--journey-forest) 59%, transparent);
+  --line: color-mix(in srgb, currentColor 22%, transparent);
+  color: var(--journey-sap);
+  font: 500 1rem/1.5 var(--host), sans-serif;
+  background: var(--journey-forest);
+}
+.page :where(h1,h2,h3) {
+  font: 700 var(--journey-display)/1.12 var(--unbounded), sans-serif;
+  letter-spacing: -.035em;
+}
+.page :focus-visible {
+  outline: 3px solid var(--journey-mango);
+  outline-offset: 4px;
+}
+/*
+ * Con una parada de la ruta abierta, la parada es la página: lo demás no se ve ni se recorre.
+ * Van como atributo y no como `#id`: CSS Modules también renombra los identificadores.
+ */
+.page:has([id='ruta'][data-expanded='true']) :is([id='inicio'], [id='podcast'], [id='radar'], [id='ceiba-footer']) {
+  display: none;
+}
+.bar, .actions, .lang, .gallery, .brand, .burger, .nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-header);
+  view-transition-name: ceiba-header;
+  justify-content: space-between;
+  height: var(--journey-bar);
+  padding: 0 var(--journey-gutters-wide);
+  font-size: clamp(.95rem, 1.13vw, 1.3rem);
+  font-weight: 600;
+  color: var(--journey-deep);
+  background: color-mix(in srgb, var(--journey-mist) 93%, transparent);
+  backdrop-filter: blur(14px);
+  letter-spacing: -.025em;
+  transition: color .35s, background-color .4s, translate .7s var(--ease-out-expo);
+}
+/* En el pie la barra sale por arriba: el pie va sin ella. Vuelve si se llega a ella con el teclado. */
+.bar[data-footer='true']:not(:focus-within) { translate: 0 -100%; }
+@media (prefers-reduced-motion: reduce) {
+  .bar { transition-property: color, background-color; }
+}
+.bar[data-section='ruta'] { background: var(--journey-white); }
+.bar:is([data-section='podcast'],[data-section='radar']) { color: var(--journey-white); }
+.bar[data-section='podcast'] { background: var(--journey-forest); }
+.bar[data-section='radar'] { background: var(--color-blue); }
+.bar[data-footer='true'] { background: var(--glass); }
+.brand { --ceiba-width: clamp(96px, 7.6vw, 148px); }
+.nav {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  padding: 5px;
+  gap: 1px;
+  color: var(--journey-deep);
+  background: var(--journey-cloud);
+  border-radius: 99px;
+}
+.nav a, .gallery, .lang {
+  white-space: nowrap;
+  padding: .75em clamp(14px, 1.45vw, 28px);
+  line-height: 1.28;
+  position: relative;
+  border-radius: 99px;
+  transition: color .3s, background .35s;
+}
+.nav a:hover, .lang:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.nav i {
+  border-radius: 99px;
+  background: var(--journey-white);
+  position: absolute;
+  inset: 0;
+}
+.nav span { position: relative; }
+.nav a[aria-current] { color: var(--journey-forest); }
+.gallery {
+  background: var(--journey-deep);
+  color: var(--journey-white);
+  padding-block: .92em;
+}
+/* Al pasar el puntero se rellena en círculo desde el icono (`Fill`): lima sobre el oscuro, oscuro sobre la lima. */
+.bar:is([data-section='podcast'], [data-section='radar']) .gallery {
+  --fill: var(--journey-deep);
+  --fill-ink: var(--color-lime);
+  color: var(--journey-ink);
+  background: var(--color-lime);
+  padding-block: .97em;
+}
+.lang { padding-inline: var(--space-3); }
+.burger, .mobileNav { display: none; }
+@media (max-width: 960px) {
+  .nav { display: none; }
+  .burger {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--journey-deep);
+    color: var(--journey-white);
+    border: 1px solid var(--line);
+  }
+  .mobileNav {
+    position: absolute;
+    top: 95%;
+    right: var(--journey-gutter);
+    left: var(--journey-gutter);
+    padding: var(--space-4) var(--space-6);
+    background: var(--journey-deep);
+    color: var(--journey-sap);
+    border-radius: 24px;
+    box-shadow: 0 15px 60px var(--glass);
+    font: 600 1.25rem/1.2 var(--unbounded);
+    display: grid;
+  }
+  .mobileNav a { padding-block: var(--space-4); }
+  .mobileNav a + a { border-top: 1px solid var(--line); }
+  .mobileNav a[aria-current] { color: var(--color-lime); }
+}
+@media (max-width: 600px) {
+  .page { --journey-bar: 74px; }
+  .brand { --ceiba-width: clamp(72px, 22vw, 102px); }
+  .bar { padding-inline: 5vw; }
+  .actions { gap: 6px; font-size: .88rem; }
+  .lang { padding: 10px 5px; gap: 4px; }
+  .gallery { padding: 12px 16px; }
+  .gallery [data-fill-icon] { display: none; }
+}

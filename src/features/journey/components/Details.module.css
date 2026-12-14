@@ -1,0 +1,88 @@
+.detail {
+  position: relative;
+  padding-top: var(--journey-bar);
+  padding-bottom: 9svh;
+}
+.close, .back {
+  display: grid;
+  place-items: center;
+  width: clamp(48px, 4.25vw, 66px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--accent);
+  border: 1.7px solid currentColor;
+  background: var(--journey-white);
+  transition: color .3s, background .3s, transform .5s var(--ease-out-expo);
+}
+.close {
+  position: sticky;
+  top: calc(var(--journey-bar) + 1.5svh);
+  z-index: 1;
+  margin: 1.5svh var(--journey-gutters-wide) 0 auto;
+}
+.back { margin: 4rem auto 0; }
+.close:hover, .back:hover { color: var(--journey-white); background: var(--accent); transform: scale(1.1); }
+.banner { view-transition-name: ceiba-landscape; position: relative; display: grid; place-items: center; }
+.banner > svg { width: 100%; height: 118%; position: absolute; inset: -9% 0; fill: none; stroke: var(--journey-ink); stroke-width: 2.4px; }
+.banner a { position: absolute; right: var(--journey-gutters-wide); bottom: -22%; color: var(--journey-green); }
+.cover {
+  display: block;
+  width: clamp(340px, min(37vw, 63svh), 730px);
+  aspect-ratio: 1.52;
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(20px, 2vw, 42px);
+  view-transition-name: ceiba-photo;
+  background: var(--journey-mist);
+}
+.cover img, .extra img { object-fit: cover; }
+.body {
+  margin: 5svh auto 0;
+  max-width: min(48vw, 740px);
+  font-size: clamp(1.1rem, 1.4vw, 1.375rem);
+  font-weight: 420;
+  line-height: 1.66;
+  text-align: center;
+  scroll-margin-top: calc(var(--journey-bar) + 5svh);
+}
+.body > span { font-size: .87em; color: var(--journey-slate); }
+.body h2 {
+  font: 550 clamp(2rem, 3.2vw, 3.5rem)/1.1 var(--host);
+  text-wrap: balance;
+  color: var(--journey-green);
+  margin: 12px auto 5svh;
+  letter-spacing: -.045em;
+}
+.body p { text-align: left; margin: 1.3em auto; }
+.extra {
+  position: relative;
+  width: 82%;
+  aspect-ratio: 1.8;
+  overflow: hidden;
+  margin: 6svh auto;
+  border-radius: 22px;
+}
+.extra[data-story='cali'] { width: min(320px, 75%); aspect-ratio: 1; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin: 3rem auto 0; justify-content: center; }
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--journey-deep);
+  background: var(--color-lime);
+  border-radius: 99px;
+  padding: 10px 18px;
+  font-weight: 600;
+  font-size: 1rem;
+  /* Al pasar el puntero se rellena de oscuro en círculo desde el icono (`Fill`). */
+  --fill: var(--journey-deep);
+  --fill-ink: var(--color-lime);
+}
+@media (max-width: 800px) {
+  .body { max-width: 86vw; }
+  .cover { width: min(76vw, 480px); }
+  .banner a { display: none; }
+  .banner { margin-top: 2.5svh; }
+  .close { margin-right: 4vw; }
+  .extra { width: 100%; }
+}

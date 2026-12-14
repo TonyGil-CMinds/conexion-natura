@@ -1,10 +1,11 @@
 'use client';
 
-import Image from 'next/image';
+import { CeibaWordmark } from '@/components/ui/CeibaWordmark';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { journeyBody, journeyDisplay } from '@/fonts/journey';
 import { Toast } from '@/components/ui/Toast';
-import { QUITO } from '@/config/quito';
 import { SITE } from '@/config/site';
 import { localePath, type Dictionary, type Locale } from '@/i18n';
 import type { GalleryAlbum, GalleryPhoto } from '../config/gallery';
@@ -12,6 +13,15 @@ import { Slideshow } from './Slideshow';
 import styles from './GalleryViewer.module.css';
 
 type Album = { key: GalleryAlbum; photos: GalleryPhoto[] };
+
+// Vincula la miniatura y la foto activa sin demorar el cambio en navegadores sin soporte.
+function transitionPhoto(update: () => void) {
+  if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    update();
+    return;
+  }
+  document.startViewTransition(() => flushSync(update));
+}
 
 type Props = {
   locale: Locale;
@@ -80,12 +90,18 @@ export function GalleryViewer({ locale, copy, header, albums, initial, initialPh
   // Estable: la galería escucha el teclado con ella.
   const onIndexChange = useCallback((next: number) => setIndex(next), []);
 
-  const closePhoto = useCallback(() => setPhotoOpen(false), []);
+  const closePhoto = useCallback(() => {
+    transitionPhoto(() => {
+      selectedTile.current = gridRef.current?.querySelectorAll('button')[index] ?? null;
+      setPhotoOpen(false);
+    });
+  }, [index]);
 
   useEffect(() => {
     if (!photoOpen) {
       if (gridRef.current) gridRef.current.scrollTop = gridScroll.current;
       selectedTile.current?.focus({ preventScroll: true });
+      selectedTile.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
       return;
     }
     overviewButton.current?.focus({ preventScroll: true });
@@ -172,7 +188,7 @@ export function GalleryViewer({ locale, copy, header, albums, initial, initialPh
 
   const brand = (
     <Link href={localePath(locale, '/')} aria-label={`${SITE.name} — ${header.home}`} className={styles.brand}>
-      <Image src={QUITO.brand.src} alt={SITE.name} width={QUITO.brand.width} height={QUITO.brand.height} priority />
+      <CeibaWordmark />
     </Link>
   );
 
@@ -191,7 +207,7 @@ export function GalleryViewer({ locale, copy, header, albums, initial, initialPh
   }
 
   return (
-    <div className={styles.root} data-quito data-view={photoOpen ? 'photo' : 'grid'}>
+    <div className={`${styles.root} ${journeyBody.variable} ${journeyDisplay.variable}`} data-quito data-view={photoOpen ? 'photo' : 'grid'}>
       <div ref={gridRef} className={styles.overview} hidden={photoOpen}>
         <div className={styles.overviewHeading}>
           <h1>{copy.region}</h1>
@@ -207,13 +223,15 @@ export function GalleryViewer({ locale, copy, header, albums, initial, initialPh
                 onClick={(event) => {
                   gridScroll.current = gridRef.current?.scrollTop ?? 0;
                   selectedTile.current = event.currentTarget;
-                  setIndex(i);
-                  setPhotoOpen(true);
+                  transitionPhoto(() => {
+                    setIndex(i);
+                    setPhotoOpen(true);
+                  });
                 }}
               >
                 {/* El bucket ya entrega miniaturas a medida. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={item.thumb} alt="" width={240} height={240} loading={i < 12 ? 'eager' : 'lazy'} decoding="async" />
+                <img src={item.thumb} alt="" style={{ viewTransitionName: `gallery-image-${i}` }} width={240} height={240} loading={i < 12 ? 'eager' : 'lazy'} decoding="async" />
                 {item.video && <span className={styles.videoBadge} aria-hidden="true">▶ {copy.video}</span>}
               </button>
             </li>

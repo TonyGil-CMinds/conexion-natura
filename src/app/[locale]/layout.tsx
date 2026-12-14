@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { bodyFont, cubao } from '@/fonts';
 import { HeaderGate } from '@/components/layout/HeaderGate';
 import { SiteHeader } from '@/components/layout/SiteHeader';
+import { LegalBar } from '@/features/legal';
 import { AttendanceProvider } from '@/features/registration';
 import { PageTransition } from '@/features/transitions/page-transition';
 import { LOCALES, getDictionary, isLocale, type Locale } from '@/i18n';
@@ -45,7 +46,18 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       template: `%s - ${t.meta.siteName}`,
     },
     description: t.meta.home.description,
-    icons: { icon: '/favicon.svg' },
+    /*
+     * El árbol de ceiba sobre su insignia. El PNG es para los navegadores que no
+     * leen un SVG como favicon (Safari anterior a la 26), y el de Apple va sobre
+     * fondo opaco: iOS rellena de negro la transparencia.
+     */
+    icons: {
+      icon: [
+        { url: '/favicon.svg', type: 'image/svg+xml' },
+        { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },
+      ],
+      apple: '/apple-touch-icon.png',
+    },
     // Le dice al buscador que las dos versiones son la misma página en otro
     // idioma, en vez de contenido duplicado.
     alternates: {
@@ -75,8 +87,7 @@ export const viewport: Viewport = {
  * pestaña y —si no— que está a punto de verse. Va como script en línea porque
  * leerlo desde React llega tarde: el loader habría aparecido durante un cuadro.
  *
- * `data-loader-pending` se activa en las portadas de la raíz y Quito con
- * loader: comprobarlo por `pathname` evita esconder la cabecera en las demás.
+ * Solo la portada de Quito conserva el loader de mosaico.
  * Quien lo quita es `LoaderGate` cuando la malla ya tapa la pantalla.
  */
 const LOADER_FLAG_SCRIPT = [
@@ -87,7 +98,7 @@ const LOADER_FLAG_SCRIPT = [
   // `\/` es solo `/`, y el patrón llegaba roto al HTML. Un `split` no tiene
   // escapes que perder. La portada es el único segmento y mide dos letras.
   "else{var s=location.pathname.split('/').filter(Boolean);",
-  "if(s[0]?.length===2&&(s.length===1||(s.length===2&&s[1]==='quito'))){h.setAttribute('data-loader-pending','1')}}",
+  "if(s[0]?.length===2&&s.length===2&&s[1]==='quito'){h.setAttribute('data-loader-pending','1')}}",
   '}catch(e){}',
 ].join('');
 
@@ -151,6 +162,18 @@ export default async function RootLayout({ children, params }: LayoutProps) {
               }}
             />
           </HeaderGate>
+          {/* La barra de las páginas legales, aquí por lo mismo que la del sitio: sobrevive al paso de un
+              documento al otro y su píldora se desliza. Fuera de esas rutas no pinta nada. */}
+          <LegalBar
+            locale={locale as Locale}
+            labels={{
+              privacy: { title: t.legal.privacy.title, short: t.legal.privacy.short },
+              terms: { title: t.legal.terms.title, short: t.legal.terms.short },
+            }}
+            documents={t.legal.common.documents}
+            home={t.header.home}
+            otherName={t.header.localeNames[locale === 'es' ? 'en' : 'es']}
+          />
 
           <PageTransition>{children}</PageTransition>
         </AttendanceProvider>

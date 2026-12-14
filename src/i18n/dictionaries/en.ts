@@ -1,4 +1,5 @@
 import { agendaAppEn } from './tanusas-agenda/en';
+import { journeyEn } from './journey/en';
 import type { Dictionary } from '../index';
 
 /**
@@ -6,13 +7,12 @@ import type { Dictionary } from '../index';
  * clave allí este archivo deja de compilar hasta traducirla: es el aviso.
  */
 export const en: Dictionary = {
+  journey: journeyEn,
   meta: {
     siteName: 'CEIBA',
     home: {
-      title:
-        'CEIBA - A Night of Innovation and Investment for Biodiversity and the Economies of the Future',
-      description:
-        'A forum on innovation and investment for biodiversity and the economies of the future. October 5, 2026, Quito, Ecuador.',
+      title: 'CEIBA · 2025–2026 Journey',
+      description: 'Follow CEIBA from Cali to Tanusas, hear the voices behind Somos Raíces and explore opportunities across Latin America and the Caribbean.',
     },
     agenda: {
       title: 'Agenda',
@@ -35,7 +35,7 @@ export const en: Dictionary = {
     },
     gallery: {
       title: 'Gallery',
-      description: 'Relive the best moments of CEIBA in Quito and Tanusas. View, download and share the photos.',
+      description: 'Relive CEIBA in Bogotá, Quito and Tanusas. View, download and share the photos.',
     },
     quito: {
       title: 'Welcome to Quito',
@@ -49,7 +49,7 @@ export const en: Dictionary = {
     },
     terms: {
       title: 'Terms and conditions',
-      description: 'Terms for using this site and registering for CEIBA Quito.',
+      description: 'Terms for using this site, joining the CEIBA community and receiving the Opportunities Radar.',
     },
     tanusas: {
       title: 'Tanusas Retreat 2026',
@@ -58,7 +58,7 @@ export const en: Dictionary = {
     },
     privacy: {
       title: 'Privacy notice',
-      description: 'What data we ask for to register you for CEIBA Quito, and what we do with it.',
+      description: 'What personal data we collect at CEIBA, what we use it for (your image included) and what you can ask of us.',
     },
   },
 
@@ -116,6 +116,7 @@ export const en: Dictionary = {
     video: 'Video',
     albumsLabel: 'Albums',
     albums: {
+      laris: 'LARIS',
       quito: 'Quito',
       tanusas: 'Tanusas',
     },
@@ -616,61 +617,85 @@ export const en: Dictionary = {
 
   legal: {
     common: {
+      kicker: 'Legal',
+      documents: 'Legal documents',
+      contents: 'On this page',
       updated: 'Last reviewed:',
       contactTitle: 'Contact',
       controllerLabel: 'Data controller',
       emailLabel: 'Contact email',
       jurisdictionLabel: 'Governing law',
-      pending: 'To be defined',
+      pending: 'To be confirmed',
     },
 
     privacy: {
       title: 'Privacy notice',
+      short: 'Privacy',
       intro:
-        'This notice explains what personal data we ask for when you register for CEIBA Quito, what we use it for, where it is stored and what you can ask us to do with it. It is written to be understood without a law degree.',
+        'This notice explains what personal data we collect at CEIBA, what we use it for, where it is stored and what you can ask us to do with it. It is written to be understood without a lawyer.',
       contact:
-        'To exercise any of your rights, or if anything here is unclear, write to us. We reply to the address you write from.',
+        'To exercise any of your rights, unsubscribe or ask us to take down an image, write to us. We reply to the same address you write from.',
       sections: [
         {
           id: 'datos',
-          title: 'What we ask for',
-          body: ['When you register we collect only what we need to issue your badge and manage capacity:'],
+          title: 'What data we collect',
+          body: [
+            'When you sign up to CEIBA, to receive the Opportunities Radar or to join the community of practice, we only ask for this:',
+          ],
           list: [
-            'First name and surname.',
+            'First and last name.',
             'Email address.',
-            'Organization and role.',
-            'LinkedIn profile, if you choose to add it.',
-            'A photo of you, which goes on the badge.',
-            'Which of the day’s events you will attend.',
-            'If you bring a companion, the same details for them.',
+            'Country.',
+            'The organization you work at or collaborate with.',
           ],
         },
         {
           id: 'usos',
           title: 'What we use it for',
-          body: ['For the event only. Specifically:'],
+          body: [],
           list: [
-            'Managing your registration and the capacity, which is limited.',
-            'Issuing your digital badge with your name, organization and photo.',
-            'Sending you the attendance confirmation and the practical details.',
-            'Identifying you at the door on the day.',
-            'Telling you if anything about the programme or the venue changes.',
+            'To register you in the CEIBA community and know who is part of it.',
+            'To send you the Opportunities Radar, the CEIBA newsletter: funding, jobs, scholarships, events and open calls for people working on biodiversity and natural capital in Latin America and the Caribbean.',
+            'To tell you about gatherings, open calls and community news, such as new episodes of Somos Raíces.',
+            'To understand which countries and organizations the community comes from, always as aggregate figures, to guide the work of CEIBA and report to those who support it.',
+            'To make the people of the community visible through their image, as explained below.',
           ],
         },
         {
           id: 'base',
-          title: 'On what basis',
+          title: 'Our legal basis',
           body: [
-            'On your consent, which you give by completing the registration. Registering is voluntary: you may withhold consent, and you may withdraw it later by asking us to delete your data — though in that case we cannot issue your badge or let you in.',
+            'Your consent, which you give when you sign up. Signing up is voluntary, and you can withdraw your consent whenever you like; withdrawing it does not affect what was done with your data while it was in force.',
           ],
           list: [],
         },
         {
-          id: 'fotografia',
-          title: 'Your photo',
+          id: 'correos',
+          title: 'The emails we send you',
           body: [
-            'The photo is processed in your own browser: that is where the background is removed and the image is cropped to the framing you pick. Only the cropped version is stored, and it is used solely for your badge.',
-            'We do not run facial recognition or any other biometric analysis on it.',
+            'The Radar and CEIBA news reach the address you signed up with. Every email includes a link to unsubscribe, and you can also ask us to unsubscribe you by writing to us.',
+            'Unsubscribing from the emails does not delete your community registration. If you want both, tell us and we will delete that too.',
+          ],
+          list: [],
+        },
+        {
+          id: 'imagen',
+          title: 'Your image',
+          body: [
+            'CEIBA is a community of practice, and we want the faces of those who work with the territories to be seen. That is why we use photos and videos of its members, taken at CEIBA gatherings or shared by the members themselves, on this site and its gallery, on CEIBA’s social media, on the Somos Raíces podcast and in other outreach materials.',
+            'This use is non-commercial: we do not sell the images or license them for third-party advertising. We only put your name and organization next to an image if you gave them to us for that purpose.',
+            'If you do not want to appear, or want us to take down an image that is already published, write to us: we remove it from this site and stop using it in new publications. What other people have already shared on their own may be beyond our reach.',
+            'We do not apply facial recognition or any other biometric analysis to the images.',
+          ],
+          list: [],
+        },
+        {
+          id: 'encuentros',
+          title: 'If you register for an in-person gathering',
+          body: [
+            'To attend a CEIBA gathering we may also ask for your job title, your LinkedIn profile and a photo for your badge, plus your companion’s details if you bring someone. We use them to manage capacity, issue your badge, identify you at the entrance and tell you if anything changes, and we keep them for up to twelve months after the gathering.',
+            'The badge photo is cropped in your own browser and is used only for the badge: it is not published in the gallery.',
+            'If you register a companion, you confirm that you have their permission and have explained this notice to them. Their data is handled just like yours, and they have the same rights.',
           ],
           list: [],
         },
@@ -678,21 +703,22 @@ export const en: Dictionary = {
           id: 'proveedores',
           title: 'Where it is stored and who helps us process it',
           body: [
-            'We run no servers of our own: we use providers that process the data on our instructions and only for what is described here.',
+            'We do not run our own servers: we use providers that process the data on our behalf and only for what is described here.',
           ],
           list: [
-            'The registration database is on Prisma Postgres.',
-            'Photos are stored on Cloudflare R2.',
-            'Confirmation emails are sent through Resend.',
+            'Registrations are stored in a Prisma Postgres database.',
+            'Photos, in Cloudflare R2.',
+            'Emails are sent through Resend.',
             'The site is served from Vercel.',
-            'Their servers are outside Ecuador, so your data is transferred internationally in order to provide the service.',
+            'Their servers may be outside your country, so your data is transferred internationally in order to provide the service.',
           ],
         },
         {
           id: 'plazo',
           title: 'How long we keep it',
           body: [
-            'Up to twelve months after the event, so we can answer later questions and account for the convening. After that it is deleted. If you ask us to delete it sooner, we do.',
+            'For as long as you remain in the community or subscribed to the Radar. If you unsubscribe from everything or ask us to delete your data, we delete it, except for anything a regulation requires us to keep.',
+            'Data from an in-person gathering is kept for up to twelve months after the gathering, so we can answer later questions and account for the event.',
           ],
           list: [],
         },
@@ -700,37 +726,33 @@ export const en: Dictionary = {
           id: 'terceros',
           title: 'Who we share it with',
           body: [
-            'Nobody beyond the providers listed above. We do not sell, rent or pass on your data for advertising, and we do not share it with other attendees, sponsors or event partners.',
-            'We would hand it to an authority only where a rule obliges us to.',
-          ],
-          list: [],
-        },
-        {
-          id: 'acompanante',
-          title: 'Your companion’s data',
-          body: [
-            'If you register a companion, you are telling us you have their permission to give us their details and that you have shown them this notice. We treat their data exactly as we treat yours, for the same period, and they have exactly the same rights.',
+            'With no one beyond the providers listed above. We do not sell, rent or hand over your data for advertising, and we do not share your email with other community members, sponsors or partners.',
+            'The organizations that drive CEIBA only receive aggregate figures that identify no one. And we would only hand your data to an authority if a regulation required us to.',
           ],
           list: [],
         },
         {
           id: 'derechos',
           title: 'What you can ask of us',
-          body: ['At any time, by writing to the address at the end of this page:'],
+          body: [
+            'You can ask for the following at any time by writing to the address at the end of this page. If you feel we have not handled your request properly, you can also turn to the data protection authority in your country.',
+          ],
           list: [
             'Access the data we hold about you.',
-            'Correct anything wrong or incomplete.',
-            'Delete your registration, photo included.',
-            'Withdraw your consent.',
-            'Object to a particular use of your data.',
+            'Correct anything that is wrong or incomplete.',
+            'Delete your data.',
+            'Unsubscribe from the Radar and from community news.',
+            'Take down an image you appear in.',
+            'Withdraw your consent or object to a specific use of your data.',
           ],
         },
         {
           id: 'navegador',
           title: 'What the site stores in your browser',
           body: [
-            'We use no advertising, tracking or third-party cookies, and we do not measure your browsing with analytics tools.',
-            'All that stays in your browser is what the site needs to work: your attendance confirmation, the draft of your registration while you complete it, and your light or dark theme preference. None of it leaves your device, and clearing the site data removes it.',
+            'We do not use advertising, tracking or third-party cookies, and we do not measure your browsing with analytics tools.',
+            'The only things left in your browser are what the site needs to work: for example, whether you have already seen the intro animation, your registration for a gathering or the draft of a form while you fill it in. None of it leaves your device, and it is cleared when you delete the site’s data.',
+            'Somos Raíces episodes play from the platform that hosts the podcast (Spotify for Creators): when you press play, the audio comes from its servers, as on any other site that embeds it.',
           ],
           list: [],
         },
@@ -738,7 +760,7 @@ export const en: Dictionary = {
           id: 'cambios',
           title: 'Changes to this notice',
           body: [
-            'If we change anything, we update the review date shown above. If the change affects what we use your data for, we will tell you at the address you registered with.',
+            'If we change anything, we update the review date shown above. If the change affects what we use your data for, we will tell you at the address you signed up with.',
           ],
           list: [],
         },
@@ -747,54 +769,54 @@ export const en: Dictionary = {
 
     terms: {
       title: 'Terms and conditions',
+      short: 'Terms',
       intro:
-        'These terms govern the use of this site and registration for CEIBA Quito on October 5, 2026. By registering, you accept them.',
-      contact:
-        'If you have questions about these terms, or need anything from the organizing team, write to us.',
+        'These terms govern the use of this site, registration in the CEIBA community and subscription to the Opportunities Radar. By signing up, you accept them.',
+      contact: 'If you have questions about these terms, or need anything from the CEIBA team, write to us.',
       sections: [
         {
           id: 'registro',
-          title: 'Registration',
+          title: 'Signing up',
           body: [
-            'Capacity is limited and registrations are handled in the order they arrive. Completing the form does not secure your place until you receive the confirmation.',
-            'The details you give us must be yours and must be true. A registration with false details, or under someone else’s identity, may be cancelled without notice.',
-            'One registration is one person. If you bring a companion, you must register them too, with their own details.',
+            'Signing up to CEIBA and receiving the Radar is free.',
+            'The details you give us must be your own and accurate. A registration with false details or someone else’s identity may be removed without notice.',
+            'You can unsubscribe whenever you like, from any Radar email or by writing to us.',
           ],
           list: [],
         },
         {
-          id: 'credencial',
-          title: 'Your badge',
+          id: 'radar',
+          title: 'The Opportunities Radar',
           body: [
-            'The badge the site generates is personal and non-transferable: it identifies you at the door and may not be passed on or shared.',
-            'On the day we may ask for photo ID to check that it matches the badge.',
-          ],
-          list: [],
-        },
-        {
-          id: 'acceso',
-          title: 'Access to the event',
-          body: [
-            'Entry is free and by invitation. The organizing team may refuse or withdraw access to anyone who cannot evidence their registration, who arrives with someone else’s badge, or whose behaviour puts at risk or disturbs other attendees, the staff or the venue.',
-            'Inside the venue, its rules and the staff’s instructions apply.',
-          ],
-          list: [],
-        },
-        {
-          id: 'programa',
-          title: 'The programme may change',
-          body: [
-            'The published agenda is preliminary: times, sessions and the people taking part may change up to the day itself.',
-            'If the event has to change date, venue or format, we will tell you at the address you registered with.',
+            'The Radar gathers opportunities published by other organizations: funding, jobs, scholarships, events and open calls. We select them with care, but the rules, deadlines and requirements belong to whoever publishes them, and they may change.',
+            'Before applying, check them at the source. CEIBA takes no part in the selection and is not responsible for its outcome.',
           ],
           list: [],
         },
         {
           id: 'imagenes',
-          title: 'Photography and recording at the event',
+          title: 'Photography and filming',
           body: [
-            'The event may be photographed and filmed for reporting and for promoting the convening. By attending, you may appear in those images.',
-            'If you would rather not appear, tell us in writing before the event or on arrival and we will take it into account.',
+            'At CEIBA gatherings there may be photography and video recording to make the community visible and share its work. By attending you may appear in those images, which are used as explained in the privacy notice.',
+            'If you do not want to appear, tell us in writing before the gathering or when you arrive, and we will take it into account. You can also ask us later to take down an image.',
+          ],
+          list: [],
+        },
+        {
+          id: 'galeria',
+          title: 'Gallery photos',
+          body: [
+            'You may download and share the gallery photos to talk about CEIBA and its community, crediting CEIBA as the source. They may not be used for commercial purposes, edited in a way that changes their meaning, or used in a way that harms the people who appear in them.',
+          ],
+          list: [],
+        },
+        {
+          id: 'encuentros',
+          title: 'In-person gatherings',
+          body: [
+            'Capacity at gatherings is limited. Completing the registration does not guarantee your place until you receive confirmation, and the badge we issue is personal and non-transferable.',
+            'The organizing team may refuse or withdraw access to anyone who cannot prove their registration, uses someone else’s badge, or behaves in a way that endangers or disturbs other attendees, staff or the venue.',
+            'The programme may change up to the day itself. If a gathering changes date, venue or format, we will tell you at the address you registered with.',
           ],
           list: [],
         },
@@ -802,7 +824,7 @@ export const en: Dictionary = {
           id: 'propiedad',
           title: 'Site content',
           body: [
-            'The text, images, logos and design of this site belong to the event organizers or to those who licensed them to us. You are free to share the links and your own badge; any other use — reproducing content, using the marks — needs written permission.',
+            'The texts, images, Somos Raíces episodes, logos and design of this site belong to CEIBA, to the organizations that drive it or to those who have licensed them. You may share the links freely; any other use, such as reproducing content or using the brands, requires written permission.',
           ],
           list: [],
         },
@@ -810,7 +832,7 @@ export const en: Dictionary = {
           id: 'enlaces',
           title: 'Links to other sites',
           body: [
-            'The site links out to third-party pages — LinkedIn profiles, maps, calendars, the sites of participating organizations. We do not control their content or their terms, so what happens there is their responsibility.',
+            'The site links to third-party pages: podcast platforms, social media, LinkedIn profiles, the calls listed in the Radar and the sites of partner organizations. We do not control their content or their terms, so what happens there is their responsibility.',
           ],
           list: [],
         },
@@ -818,8 +840,8 @@ export const en: Dictionary = {
           id: 'responsabilidad',
           title: 'Availability and liability',
           body: [
-            'We take care to keep the site working and the information current, but we cannot guarantee uninterrupted availability or freedom from errors. If you spot one, we appreciate the heads-up.',
-            'We are not liable for damage arising from using the site other than as intended, or from failures outside our control such as your connection or your device.',
+            'We take care that the site works and that its information is up to date, but we cannot guarantee that it will be available without interruption or free of errors. If you spot one, we appreciate hearing about it.',
+            'We are not liable for damage resulting from using the site other than as intended, or for failures beyond our control, such as those of your connection or your device.',
           ],
           list: [],
         },
@@ -827,7 +849,7 @@ export const en: Dictionary = {
           id: 'datos',
           title: 'Your personal data',
           body: [
-            'How we handle registration data is set out in the privacy notice, which forms part of these terms.',
+            'How we handle your data and your image is explained in the privacy notice, which forms part of these terms.',
           ],
           list: [],
         },
@@ -843,7 +865,7 @@ export const en: Dictionary = {
           id: 'cambios',
           title: 'Changes to these terms',
           body: [
-            'We may update them; the review date above says when we last did. If a change is substantive and affects you as a registered attendee, we will tell you by email.',
+            'We may update them; the review date above says when we last did. If a change is substantive and affects you as a registered member, we will tell you by email.',
           ],
           list: [],
         },

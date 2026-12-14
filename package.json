@@ -35,7 +35,9 @@
     "rsvp": "tsx scripts/rsvp.ts",
     "lista:asistentes": "tsx scripts/import-attendees.ts",
     "galeria:subir": "tsx scripts/upload-gallery.ts",
-    "galeria:subir:send": "tsx scripts/upload-gallery.ts --send"
+    "galeria:subir:send": "tsx scripts/upload-gallery.ts --send",
+    "informes:subir": "tsx scripts/upload-reports.ts",
+    "informes:subir:send": "tsx scripts/upload-reports.ts --send"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1119.0",

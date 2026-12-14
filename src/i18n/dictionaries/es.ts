@@ -1,4 +1,5 @@
 import { agendaAppEs } from './tanusas-agenda/es';
+import { journeyEs } from './journey/es';
 /**
  * Copia en español. Es el diccionario de referencia: el tipo `Dictionary` sale de
  * aquí, así que al añadir una clave el inglés deja de compilar hasta traducirla.
@@ -7,14 +8,13 @@ import { agendaAppEs } from './tanusas-agenda/es';
  * del mosaico, rutas de imagen, enlaces, horas en UTC— se queda en `src/config`.
  */
 export const es = {
+  journey: journeyEs,
   meta: {
     /** Sufijo de los títulos de página. */
     siteName: 'CEIBA',
     home: {
-      title:
-        'CEIBA - Noche de Innovación e Inversión para la Biodiversidad y las Economías del Futuro',
-      description:
-        'Foro de innovación e inversión para la biodiversidad y las economías del futuro. 05 de octubre de 2026, Quito, Ecuador.',
+      title: 'CEIBA · Ruta 2025–2026',
+      description: 'De Cali a Tanusas, recorre los encuentros de CEIBA en América Latina y el Caribe, escucha Somos Raíces y explora el Radar de oportunidades.',
     },
     agenda: {
       title: 'Agenda',
@@ -37,7 +37,7 @@ export const es = {
     },
     gallery: {
       title: 'Galería',
-      description: 'Revive los mejores momentos de CEIBA en Quito y en Tanusas. Mira, descarga y comparte las fotos.',
+      description: 'Revive CEIBA en Bogotá, Quito y Tanusas. Mira, descarga y comparte las fotos.',
     },
     quito: {
       title: 'Welcome to Quito',
@@ -56,7 +56,7 @@ export const es = {
     },
     terms: {
       title: 'Términos y condiciones',
-      description: 'Condiciones de uso del sitio y del registro a CEIBA Quito.',
+      description: 'Condiciones de uso del sitio, del registro en la comunidad CEIBA y del Radar de Oportunidades.',
     },
     tanusas: {
       title: 'Retiro Tanusas 2026',
@@ -65,7 +65,7 @@ export const es = {
     },
     privacy: {
       title: 'Aviso de privacidad',
-      description: 'Qué datos pedimos para registrarte en CEIBA Quito y qué hacemos con ellos.',
+      description: 'Qué datos personales recogemos en CEIBA, para qué los usamos —también tu imagen— y qué puedes pedirnos.',
     },
   },
 
@@ -140,6 +140,7 @@ export const es = {
     video: 'Video',
     albumsLabel: 'Álbumes',
     albums: {
+      laris: 'LARIS',
       quito: 'Quito',
       tanusas: 'Tanusas',
     },
@@ -749,6 +750,12 @@ export const es = {
   legal: {
     /** Rótulos que comparten los dos documentos. */
     common: {
+      /** Antetítulo de las dos páginas. */
+      kicker: 'Legal',
+      /** Nombre accesible de la píldora que cambia de un documento al otro. */
+      documents: 'Documentos legales',
+      /** Índice de apartados. */
+      contents: 'En esta página',
       updated: 'Última revisión:',
       contactTitle: 'Contacto',
       controllerLabel: 'Responsable del tratamiento',
@@ -760,51 +767,73 @@ export const es = {
 
     privacy: {
       title: 'Aviso de privacidad',
+      /** En la barra, en pantallas estrechas. */
+      short: 'Privacidad',
       intro:
-        'Este aviso explica qué datos personales pedimos para registrarte en CEIBA Quito, para qué los usamos, dónde se guardan y qué puedes pedirnos que hagamos con ellos. Está escrito para que se entienda sin ser abogado.',
+        'Este aviso explica qué datos personales recogemos en CEIBA, para qué los usamos, dónde se guardan y qué puedes pedirnos que hagamos con ellos. Está escrito para que se entienda sin ser abogado.',
       contact:
-        'Para ejercer cualquiera de tus derechos, o si algo de este aviso no queda claro, escríbenos. Contestamos a la misma dirección desde la que nos escribas.',
+        'Para ejercer cualquiera de tus derechos, darte de baja o pedirnos que retiremos una imagen, escríbenos. Te contestamos a la misma dirección desde la que nos escribas.',
       sections: [
         {
           id: 'datos',
-          title: 'Qué datos te pedimos',
-          body: ['Al registrarte recogemos únicamente lo necesario para emitir tu credencial y organizar el aforo:'],
+          title: 'Qué datos recogemos',
+          body: [
+            'Cuando te registras en CEIBA, para recibir el Radar de Oportunidades o sumarte a la comunidad de práctica, te pedimos solo esto:',
+          ],
           list: [
             'Nombre y apellido.',
             'Correo electrónico.',
-            'Organización y rol.',
-            'Perfil de LinkedIn, si decides añadirlo.',
-            'Una fotografía tuya, que va en la credencial.',
-            'A qué acto o actos del día asistirás.',
-            'Si vienes acompañado, los mismos datos de tu acompañante.',
+            'País.',
+            'Organización en la que trabajas o con la que colaboras.',
           ],
         },
         {
           id: 'usos',
           title: 'Para qué los usamos',
-          body: ['Solo para el evento. Concretamente:'],
+          body: [],
           list: [
-            'Gestionar tu registro y el aforo, que es limitado.',
-            'Emitir tu credencial digital con tu nombre, tu organización y tu fotografía.',
-            'Enviarte la confirmación de asistencia y la información práctica del acto.',
-            'Identificarte en el acceso el día del evento.',
-            'Avisarte si algo del programa o de la sede cambia.',
+            'Registrarte en la comunidad CEIBA y saber quién forma parte de ella.',
+            'Enviarte el Radar de Oportunidades, el boletín de CEIBA: financiamiento, empleos, becas, eventos y convocatorias para quienes trabajan en biodiversidad y capital natural en América Latina y el Caribe.',
+            'Avisarte de encuentros, convocatorias y novedades de la comunidad, como los nuevos episodios de Somos Raíces.',
+            'Conocer de qué países y organizaciones viene la comunidad, siempre en cifras de conjunto, para orientar el trabajo de CEIBA y rendir cuentas a quienes lo apoyan.',
+            'Visibilizar a las personas de la comunidad con su imagen, como se explica más abajo.',
           ],
         },
         {
           id: 'base',
           title: 'Con qué base los tratamos',
           body: [
-            'Con tu consentimiento, que das al completar el registro. El registro es voluntario: puedes no darlo, y puedes retirarlo después pidiéndonos que eliminemos tus datos, aunque en ese caso no podremos emitir tu credencial ni darte acceso al acto.',
+            'Con tu consentimiento, que das al registrarte. Registrarte es voluntario, y puedes retirar tu consentimiento cuando quieras; retirarlo no afecta a lo que se hizo con tus datos mientras estaba vigente.',
           ],
           list: [],
         },
         {
-          id: 'fotografia',
-          title: 'Tu fotografía',
+          id: 'correos',
+          title: 'Los correos que te enviamos',
           body: [
-            'La fotografía se procesa en tu propio navegador: ahí se le quita el fondo y se recorta al encuadre que elijas. Solo se guarda la versión recortada, y se usa únicamente para tu credencial.',
-            'No aplicamos reconocimiento facial ni ningún otro análisis biométrico sobre ella.',
+            'El Radar y las novedades de CEIBA llegan al correo con el que te registraste. Cada envío trae un enlace para darte de baja, y también puedes pedirla escribiéndonos.',
+            'Darte de baja de los correos no borra tu registro en la comunidad. Si quieres las dos cosas, dínoslo y lo borramos también.',
+          ],
+          list: [],
+        },
+        {
+          id: 'imagen',
+          title: 'Tu imagen',
+          body: [
+            'CEIBA es una comunidad de práctica, y queremos que se vean los rostros de quienes trabajan con los territorios. Por eso usamos fotografías y vídeos de sus miembros, tomados en los encuentros de CEIBA o compartidos por ellos mismos, en este sitio y su galería, en las redes sociales de CEIBA, en el podcast Somos Raíces y en otros materiales de difusión.',
+            'Ese uso no tiene fines comerciales: no vendemos las imágenes ni las cedemos para publicidad de terceros. Junto a una imagen solo ponemos tu nombre y tu organización si nos los has dado para eso.',
+            'Si no quieres aparecer, o quieres que retiremos una imagen ya publicada, escríbenos: la quitamos de este sitio y dejamos de usarla en publicaciones nuevas. Lo que otras personas ya hayan compartido por su cuenta puede quedar fuera de nuestro alcance.',
+            'No aplicamos reconocimiento facial ni ningún otro análisis biométrico a las imágenes.',
+          ],
+          list: [],
+        },
+        {
+          id: 'encuentros',
+          title: 'Si te registras a un encuentro presencial',
+          body: [
+            'Para asistir a un encuentro de CEIBA podemos pedirte además tu cargo, tu perfil de LinkedIn y una fotografía para la credencial, y los datos de tu acompañante si vienes con alguien. Los usamos para gestionar el aforo, emitir tu credencial, identificarte en el acceso y avisarte si algo cambia, y los conservamos hasta doce meses después del encuentro.',
+            'La fotografía de la credencial se recorta en tu propio navegador y solo sirve para la credencial: no se publica en la galería.',
+            'Si registras a un acompañante, nos confirmas que cuentas con su permiso y que le has explicado este aviso. Sus datos se tratan igual que los tuyos, y tiene los mismos derechos.',
           ],
           list: [],
         },
@@ -815,18 +844,19 @@ export const es = {
             'No tenemos servidores propios: usamos proveedores que tratan los datos por encargo nuestro y solo para lo que se describe aquí.',
           ],
           list: [
-            'La base de datos del registro está en Prisma Postgres.',
-            'Las fotografías están en Cloudflare R2.',
-            'Los correos de confirmación salen por Resend.',
+            'Los registros se guardan en una base de datos de Prisma Postgres.',
+            'Las fotografías, en Cloudflare R2.',
+            'Los correos salen por Resend.',
             'El sitio se sirve desde Vercel.',
-            'Sus servidores están fuera de Ecuador, así que tus datos se transfieren internacionalmente para poder prestarte el servicio.',
+            'Sus servidores pueden estar fuera de tu país, así que tus datos se transfieren internacionalmente para poder prestarte el servicio.',
           ],
         },
         {
           id: 'plazo',
           title: 'Cuánto tiempo los conservamos',
           body: [
-            'Hasta doce meses después del evento, para poder atender consultas posteriores y rendir cuentas de la convocatoria. Pasado ese plazo se eliminan. Si nos pides antes que los borremos, los borramos antes.',
+            'Mientras sigas en la comunidad o suscrito al Radar. Si te das de baja de todo o nos pides que borremos tus datos, los eliminamos, salvo lo que una norma nos obligue a guardar.',
+            'Los datos de un encuentro presencial se conservan hasta doce meses después del encuentro, para atender consultas posteriores y rendir cuentas de la convocatoria.',
           ],
           list: [],
         },
@@ -834,29 +864,24 @@ export const es = {
           id: 'terceros',
           title: 'Con quién los compartimos',
           body: [
-            'Con nadie más allá de los proveedores citados. No vendemos, alquilamos ni cedemos tus datos para publicidad, ni los compartimos con otros asistentes, patrocinadores o socios del evento.',
-            'Solo los entregaríamos a una autoridad si una norma nos obligara a hacerlo.',
-          ],
-          list: [],
-        },
-        {
-          id: 'acompanante',
-          title: 'Los datos de tu acompañante',
-          body: [
-            'Si registras a un acompañante, nos estás diciendo que cuentas con su permiso para darnos sus datos y que le has explicado este aviso. Tratamos sus datos igual que los tuyos y por el mismo tiempo, y esa persona tiene exactamente los mismos derechos.',
+            'Con nadie más allá de los proveedores citados. No vendemos, alquilamos ni cedemos tus datos para publicidad, y no compartimos tu correo con otros miembros de la comunidad, con patrocinadores ni con socios.',
+            'A las organizaciones que impulsan CEIBA solo les damos cifras de conjunto, que no identifican a nadie. Y solo entregaríamos tus datos a una autoridad si una norma nos obligara a hacerlo.',
           ],
           list: [],
         },
         {
           id: 'derechos',
           title: 'Qué puedes pedirnos',
-          body: ['En cualquier momento, escribiendo a la dirección del final de esta página:'],
+          body: [
+            'Puedes pedirnos lo siguiente en cualquier momento, escribiendo a la dirección del final de esta página. Si crees que no hemos atendido bien tu petición, también puedes acudir a la autoridad de protección de datos de tu país.',
+          ],
           list: [
             'Acceder a los datos que tenemos sobre ti.',
             'Corregir lo que esté mal o incompleto.',
-            'Eliminar tu registro, con su fotografía.',
-            'Retirar tu consentimiento.',
-            'Oponerte a un uso concreto de tus datos.',
+            'Eliminar tus datos.',
+            'Darte de baja del Radar y de las novedades.',
+            'Retirar una imagen en la que aparezcas.',
+            'Retirar tu consentimiento u oponerte a un uso concreto de tus datos.',
           ],
         },
         {
@@ -864,7 +889,8 @@ export const es = {
           title: 'Qué guarda el sitio en tu navegador',
           body: [
             'No usamos cookies de publicidad, de seguimiento ni de terceros, y no medimos tu navegación con herramientas de analítica.',
-            'Lo único que queda en tu navegador es lo que hace falta para que el sitio funcione: tu confirmación de asistencia, el borrador del registro mientras lo completas y tu preferencia de tema claro u oscuro. Nada de eso sale de tu equipo, y se borra vaciando los datos del sitio.',
+            'Lo único que queda en tu navegador es lo que hace falta para que el sitio funcione: por ejemplo, si ya viste la animación de entrada, tu registro a un encuentro o el borrador de un formulario mientras lo completas. Nada de eso sale de tu equipo, y se borra al vaciar los datos del sitio.',
+            'Los episodios de Somos Raíces se escuchan desde la plataforma que aloja el podcast (Spotify for Creators): al darle a reproducir, el audio llega desde sus servidores, como en cualquier otro sitio que lo inserte.',
           ],
           list: [],
         },
@@ -881,54 +907,55 @@ export const es = {
 
     terms: {
       title: 'Términos y condiciones',
+      short: 'Términos',
       intro:
-        'Estas condiciones rigen el uso de este sitio y el registro al evento CEIBA Quito del 5 de octubre de 2026. Al registrarte las aceptas.',
+        'Estas condiciones rigen el uso de este sitio, el registro en la comunidad CEIBA y la suscripción al Radar de Oportunidades. Al registrarte las aceptas.',
       contact:
-        'Si tienes dudas sobre estas condiciones, o necesitas algo del equipo organizador, escríbenos.',
+        'Si tienes dudas sobre estas condiciones, o necesitas algo del equipo de CEIBA, escríbenos.',
       sections: [
         {
           id: 'registro',
           title: 'El registro',
           body: [
-            'El aforo es limitado y el registro se atiende por orden de llegada. Completar el formulario no garantiza tu lugar hasta que recibas la confirmación.',
-            'Los datos que nos das tienen que ser tuyos y ser ciertos. Un registro con datos falsos o con la identidad de otra persona puede anularse sin aviso.',
-            'Un registro es una persona. Si vienes acompañado, tienes que registrar también a tu acompañante con sus propios datos.',
+            'Registrarte en CEIBA y recibir el Radar es gratuito.',
+            'Los datos que nos des tienen que ser tuyos y ser ciertos. Un registro con datos falsos o con la identidad de otra persona puede darse de baja sin aviso.',
+            'Puedes darte de baja cuando quieras, desde cualquier correo del Radar o escribiéndonos.',
           ],
           list: [],
         },
         {
-          id: 'credencial',
-          title: 'Tu credencial',
+          id: 'radar',
+          title: 'El Radar de Oportunidades',
           body: [
-            'La credencial que genera el sitio es personal e intransferible: sirve para identificarte en el acceso y no puede cederse ni compartirse.',
-            'El día del evento podremos pedirte un documento de identidad para comprobar que coincide con la credencial.',
-          ],
-          list: [],
-        },
-        {
-          id: 'acceso',
-          title: 'El acceso al evento',
-          body: [
-            'La entrada es gratuita y por invitación. El equipo organizador puede negar o retirar el acceso a quien no pueda acreditar su registro, a quien acuda con una credencial ajena o a quien tenga un comportamiento que ponga en riesgo o incomode al resto de asistentes, al personal o a la sede.',
-            'Dentro del recinto se siguen las normas de la sede y las indicaciones del personal.',
-          ],
-          list: [],
-        },
-        {
-          id: 'programa',
-          title: 'El programa puede cambiar',
-          body: [
-            'La agenda publicada es preliminar: los horarios, las intervenciones y las personas que participan pueden variar hasta el mismo día.',
-            'Si el evento tuviera que cambiar de fecha, de sede o de formato, te avisaremos al correo con el que te registraste.',
+            'El Radar reúne oportunidades que publican otras organizaciones: financiamiento, empleos, becas, eventos y convocatorias. Las seleccionamos con cuidado, pero las bases, los plazos y los requisitos son de quien las publica, y pueden cambiar.',
+            'Antes de postular, compruébalos en la fuente. CEIBA no interviene en la selección ni responde de sus resultados.',
           ],
           list: [],
         },
         {
           id: 'imagenes',
-          title: 'Fotografía y grabación del acto',
+          title: 'Fotografía y grabación',
           body: [
-            'Durante el evento puede haber fotografía y grabación de vídeo con fines informativos y de difusión de la convocatoria. Al asistir es posible que aparezcas en esas imágenes.',
-            'Si no quieres aparecer, dínoslo por escrito antes del evento o al llegar, y lo tendremos en cuenta.',
+            'En los encuentros de CEIBA puede haber fotografía y grabación de vídeo para visibilizar a la comunidad y difundir su trabajo. Al asistir es posible que aparezcas en esas imágenes, que se usan como explica el aviso de privacidad.',
+            'Si no quieres aparecer, dínoslo por escrito antes del encuentro o al llegar, y lo tendremos en cuenta. También puedes pedirnos después que retiremos una imagen.',
+          ],
+          list: [],
+        },
+        {
+          id: 'galeria',
+          title: 'Las fotos de la galería',
+          body: [
+            'Puedes descargar y compartir las fotos de la galería para hablar de CEIBA y de su comunidad, citando a CEIBA como fuente. No pueden usarse con fines comerciales, ni editarse de forma que cambie su sentido, ni de una manera que perjudique a quienes aparecen en ellas.',
+          ],
+          list: [],
+        },
+        {
+          id: 'encuentros',
+          title: 'Los encuentros presenciales',
+          body: [
+            'El aforo de los encuentros es limitado. Completar el registro no garantiza tu lugar hasta que recibas la confirmación, y la credencial que emitimos es personal e intransferible.',
+            'El equipo organizador puede negar o retirar el acceso a quien no pueda acreditar su registro, use una credencial ajena o tenga un comportamiento que ponga en riesgo o incomode al resto de asistentes, al personal o a la sede.',
+            'El programa puede cambiar hasta el mismo día. Si un encuentro cambia de fecha, de sede o de formato, te avisaremos al correo con el que te registraste.',
           ],
           list: [],
         },
@@ -936,7 +963,7 @@ export const es = {
           id: 'propiedad',
           title: 'Contenidos del sitio',
           body: [
-            'Los textos, las imágenes, los logotipos y el diseño de este sitio pertenecen a quienes organizan el evento o a quienes se los han cedido. Puedes compartir los enlaces y tu propia credencial libremente; para cualquier otro uso —reproducir contenidos, usar las marcas— hace falta permiso por escrito.',
+            'Los textos, las imágenes, los episodios de Somos Raíces, los logotipos y el diseño de este sitio pertenecen a CEIBA, a las organizaciones que lo impulsan o a quienes se los han cedido. Puedes compartir los enlaces libremente; para cualquier otro uso, como reproducir contenidos o usar las marcas, hace falta permiso por escrito.',
           ],
           list: [],
         },
@@ -944,7 +971,7 @@ export const es = {
           id: 'enlaces',
           title: 'Enlaces a otros sitios',
           body: [
-            'El sitio enlaza a páginas de terceros —perfiles de LinkedIn, mapas, calendarios, sitios de las organizaciones participantes—. No controlamos su contenido ni sus condiciones, así que la responsabilidad de lo que allí ocurra es suya.',
+            'El sitio enlaza a páginas de terceros: plataformas de podcast, redes sociales, perfiles de LinkedIn, las convocatorias del Radar o los sitios de las organizaciones socias. No controlamos su contenido ni sus condiciones, así que lo que allí ocurra es responsabilidad suya.',
           ],
           list: [],
         },
@@ -961,7 +988,7 @@ export const es = {
           id: 'datos',
           title: 'Tus datos personales',
           body: [
-            'Cómo tratamos los datos del registro se explica en el aviso de privacidad, que forma parte de estas condiciones.',
+            'Cómo tratamos tus datos y tu imagen se explica en el aviso de privacidad, que forma parte de estas condiciones.',
           ],
           list: [],
         },

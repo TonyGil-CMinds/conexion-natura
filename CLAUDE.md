@@ -442,6 +442,15 @@ foto en pantalla vertical y la foto vertical en cualquier pantalla. Compartir
 prepara un JPEG antes del clic: Safari exige llamar a `navigator.share` en el
 mismo gesto, y WhatsApp manda un `.webp` como sticker.
 
+## Informes
+
+Los PDF pesan decenas de MB y no van en git: viven en R2 bajo `informes/`
+(`src/config/reports.ts`). El enlace es siempre `/informes/<archivo>`: en
+producción `next.config.ts` lo **redirige** al bucket —no lo reenvía como las
+fotos, para que la descarga no pase por Vercel— y en local lo sirve la copia de
+`public/informes`, ignorada. Se suben con `npm run informes:subir:send`, que
+firma igual que la galería; `/api/galeria/firmar` solo admite PDF en esa carpeta.
+
 ## Assets
 
 Los SVG de píxeles se convierten a mapas de celdas en build, no se parsean en

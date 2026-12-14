@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { PageFrame } from '@/components/layout/PageFrame';
-import { LegalDocument } from '@/components/sections/LegalDocument';
+import { LegalPage } from '@/features/legal';
 import { getDictionary, isLocale } from '@/i18n';
 import { socialMeta } from '@/config/seo';
 
@@ -32,8 +31,7 @@ export default async function TermsPage({ params }: Props) {
   const t = getDictionary(locale);
 
   return (
-    <PageFrame hasColumnRules={false} locale={locale}>
-      <LegalDocument locale={locale} copy={t.legal.terms} common={t.legal.common} />
-    </PageFrame>
+    <LegalPage locale={locale} kind="terms" legal={t.legal}
+      footer={{ partners: t.journey.partners, rights: t.journey.rights }} />
   );
 }

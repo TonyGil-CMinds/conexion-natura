@@ -1,0 +1,6 @@
+/* En `em`: el desenfoque crece con el titular, como en la lámina (unos 2 px a 80 px de cuerpo). */
+.tail { filter: blur(.028em); }
+
+@media print {
+  .tail { filter: none; }
+}

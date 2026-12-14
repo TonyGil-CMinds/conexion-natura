@@ -1,7 +1,4 @@
 /**
- * Las piezas del componente original, a escuadra como el resto del sitio: sin
- * radios en las flechas ni en las miniaturas.
- *
  * El color de los controles es blanco y no de la paleta: van sobre la foto, que
  * puede ser de cualquier color.
  */
@@ -100,6 +97,7 @@
 }
 
 .arrow {
+  border-radius: 50%;
   position: absolute;
   z-index: 10;
   top: 50%;
@@ -159,6 +157,8 @@
 }
 
 .thumb {
+  border-radius: 10px;
+  overflow: hidden;
   position: relative;
   display: block;
   padding: 0;

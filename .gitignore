@@ -31,5 +31,8 @@ tmp/
 # Pesan cientos de MB y la web las sirve del bucket, no de aquí.
 /public/img/Quito/
 /public/img/Tanusas/
+/public/img/Laris/
+# Los informes en PDF viven en R2 (`npm run informes:subir:send`): pesan decenas de MB.
+/public/informes/
 .vercel
 .env*

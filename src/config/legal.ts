@@ -18,11 +18,17 @@ export const LEGAL = {
    * TODO(equipo): poner la razón social que corresponda.
    */
   controller: '',
-  /** Dirección de contacto para ejercer derechos y para dudas legales. */
-  contactEmail: '',
   /**
-   * Jurisdicción que rige los términos. El acto es en Quito, pero quién
-   * organiza y desde dónde decide esto, así que se deja para confirmar.
+   * Dirección de contacto para ejercer derechos y para dudas legales. Es el buzón
+   * del equipo que ya figura en los registros de Tanusas y Ecuador.
+   *
+   * TODO(equipo): confirmar que es el buzón que atiende estas peticiones.
+   */
+  contactEmail: 'hola@naturatech.org',
+  /**
+   * Jurisdicción que rige los términos. La comunidad es regional y sus
+   * encuentros cambian de país: la decide quién organiza, así que se deja
+   * para confirmar.
    *
    * TODO(equipo): confirmar con asesoría legal.
    */
@@ -31,10 +37,11 @@ export const LEGAL = {
    * Última revisión, en ISO. Se pinta con el formato de cada idioma, así que va
    * aquí y no en la copia: una fecha escrita dos veces se corrige a medias.
    */
-  updatedAt: '2026-09-09',
+  updatedAt: '2026-12-14',
   /**
-   * Cuánto se conservan los datos del registro tras el acto, en meses. Sale en
-   * el texto, así que cambiarlo aquí lo cambia en los dos idiomas.
+   * Cuánto se conservan los datos de un encuentro presencial tras el acto, en
+   * meses. El texto lo dice en palabras («doce meses»): si cambia, hay que
+   * cambiarlo también en los dos diccionarios.
    */
   retentionMonths: 12,
 } as const;

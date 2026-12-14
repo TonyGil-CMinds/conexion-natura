@@ -1,0 +1,29 @@
+.logo {
+  position: relative;
+  display: block;
+  aspect-ratio: 327 / 254;
+}
+.logo > i {
+  position: absolute;
+  background: currentColor;
+  mask: var(--glyph) center / 100% 100% no-repeat;
+}
+/* La insignia cuelga de la esquina del logo, fuera de su caja, como en las piezas. */
+.corner {
+  position: absolute;
+  left: 89.3%;
+  top: 83.07%;
+  width: 21%;
+  height: 26.98%;
+}
+.badge { display: grid; place-items: center; }
+.badge > span {
+  position: relative;
+  width: 72.47%;
+  height: 69.05%;
+  rotate: 137.2deg;
+  border-radius: 10%;
+  overflow: hidden;
+}
+.badge i { position: absolute; inset: 0; }
+.badge img { display: block; width: 100%; height: 100%; }

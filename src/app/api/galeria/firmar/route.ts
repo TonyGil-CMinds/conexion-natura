@@ -8,9 +8,15 @@ export const dynamic = 'force-dynamic';
 const headers = { 'Cache-Control': 'private, no-store', Vary: 'Authorization' };
 const digest = (value: string) => createHash('sha256').update(value).digest();
 
-/** Lo que se puede subir a la galería. Nada fuera de su carpeta ni de estos tipos. */
-const KEY = /^galeria\/[a-z0-9][a-z0-9/_.-]*$/;
-const TYPES = new Set(['image/webp', 'image/jpeg', 'image/png', 'video/mp4', 'application/json']);
+/**
+ * Lo que se puede subir, por carpeta: la galería y los informes en PDF. Nada
+ * fuera de ellas ni con otro tipo que el de su carpeta.
+ */
+const KEY = /^(galeria|informes)\/[a-z0-9][a-z0-9/_.-]*$/;
+const TYPES: Record<string, Set<string>> = {
+  galeria: new Set(['image/webp', 'image/jpeg', 'image/png', 'video/mp4', 'application/json']),
+  informes: new Set(['application/pdf']),
+};
 const MAX_OBJECTS = 300;
 
 type Requested = {
@@ -28,7 +34,7 @@ function valid(item: unknown): item is Requested {
     KEY.test(key) &&
     !key.includes('..') &&
     typeof contentType === 'string' &&
-    TYPES.has(contentType) &&
+    !!TYPES[key.split('/')[0]]?.has(contentType) &&
     typeof cacheControl === 'string' &&
     cacheControl.length < 200 &&
     (contentDisposition === undefined ||
@@ -37,12 +43,13 @@ function valid(item: unknown): item is Requested {
 }
 
 /**
- * Firma las subidas de la galería.
+ * Firma las subidas de la galería y de los informes en PDF.
  *
  * Existe porque las claves de R2 son **secretas en Vercel** y solo viven en
  * producción: ni `vercel env pull` las trae. El script de subida
- * (`npm run galeria:subir`) pide aquí las URLs firmadas y sube los archivos
- * directo al bucket, sin que las claves ni las fotos pasen por otro sitio.
+ * (`npm run galeria:subir`, `npm run informes:subir`) pide aquí las URLs firmadas
+ * y sube los archivos directo al bucket, sin que las claves ni los archivos pasen
+ * por otro sitio.
  *
  * Sin `CEIBA_GALLERY_TOKEN` en el entorno la ruta no existe: borrar esa
  * variable la apaga.

@@ -1,0 +1,70 @@
+/*
+ * Pie sencillo: un filete verde, los socios y una línea. Los anchos de los logos
+ * y sus huecos son los de la fila de Figma (`journey/components/Footer.module.css`),
+ * en porcentaje de la fila: si cambia el diseño, se cambian en los dos sitios.
+ */
+.footer {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  padding: clamp(3rem, 6vw, 5.5rem) var(--journey-gutters-wide) clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--journey-green);
+  font: 400 .75rem/1.5 var(--unbounded), sans-serif;
+  color: var(--color-dark);
+}
+.partners {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  width: min(100%, 64rem);
+}
+.partners img { flex: none; height: auto; margin-left: 4.3842%; }
+.partners img:nth-child(1) { width: 14.6384%; margin-left: 0; }
+.partners img:nth-child(2) { width: 14.4760%; }
+.partners img:nth-child(3) { width: 3.9877%; margin-bottom: .3647%; }
+.partners img:nth-child(4) { width: 5.2760%; margin-left: .4606%; }
+.partners img:nth-child(5) {
+  width: 3.5073%;
+  rotate: 90deg;
+  margin-left: .3755%;
+  margin-right: -1.6911%;
+}
+.partners img:nth-child(6) { width: 9.2481%; margin-left: 4.4464%; }
+.partners img:nth-child(7) { width: 5.9975%; }
+.partners img:nth-child(8) { width: 10.5701%; }
+.partners img:nth-child(9) { width: 6.7861%; }
+
+.lower {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid color-mix(in srgb, var(--journey-green) 30%, transparent);
+}
+.lower p { margin: 0; }
+.links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-8); }
+.lower a { transition: color .25s; }
+.lower a:hover, .lower a[aria-current='page'] { color: var(--journey-green); }
+.lower a[aria-current='page'] { text-decoration: underline; text-underline-offset: .3em; }
+
+/* En columna, los socios bajan en dos filas centradas, como en el pie de la ruta. */
+@media (max-width: 900px) {
+  .partners {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 18px;
+    width: min(100%, 520px);
+  }
+  .partners img { margin: 0; }
+  .partners img:nth-child(1), .partners img:nth-child(2) { width: 30%; }
+  .partners img:nth-child(3) { width: 8%; margin-bottom: 2px; }
+  .partners img:nth-child(4) { width: 10.5%; margin-left: -12px; }
+  .partners img:nth-child(5) { display: none; }
+  .partners img:nth-child(6) { width: 18.5%; }
+  .partners img:nth-child(7) { width: 12%; }
+  .partners img:nth-child(8) { width: 21%; }
+  .partners img:nth-child(9) { width: 13.5%; }
+  .lower { flex-direction: column; text-align: center; }
+  .links { justify-content: center; }
+}

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ThemedImage } from '@/components/ui/ThemedImage';
+import { CeibaWordmark } from '@/components/ui/CeibaWordmark';
 import { PageShell } from './PageShell';
 import { SITE } from '@/config/site';
 import { localePath, type Dictionary, type Locale } from '@/i18n';
@@ -40,14 +40,7 @@ export function SiteHeader({ locale, nav, header, cta }: Props) {
               aria-label={`${SITE.name} — ${header.home}`}
               className={styles.logo}
             >
-              <ThemedImage
-                dark="/brand/icon-dark-ceibaquito.svg"
-                light="/brand/icon-light-ceibaquito.svg"
-                alt={SITE.name}
-                width={123}
-                height={27}
-                priority
-              />
+              <CeibaWordmark />
             </Link>
           </div>
 

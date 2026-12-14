@@ -1,5 +1,9 @@
 import type { NextConfig } from 'next';
 import { GALLERY } from './src/features/gallery/config/gallery';
+import { REPORTS } from './src/config/reports';
+
+/** El bucket de R2. Sin él —en local, donde las claves no existen— no hay reenvíos. */
+const bucket = () => process.env.R2_PUBLIC_BASE_URL?.replace(/\/+$/, '');
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -19,7 +23,7 @@ const nextConfig: NextConfig = {
    * reenvío, y la galería lee las fotos de `public/img`.
    */
   async rewrites() {
-    const base = process.env.R2_PUBLIC_BASE_URL?.replace(/\/+$/, '');
+    const base = bucket();
     return {
       beforeFiles: base
         ? [{ source: `${GALLERY.proxyPath}/:path*`, destination: `${base}/${GALLERY.prefix}/:path*` }]
@@ -27,6 +31,18 @@ const nextConfig: NextConfig = {
       afterFiles: [],
       fallback: [],
     };
+  },
+
+  /**
+   * Los informes en PDF (`src/config/reports.ts`) se redirigen al bucket en vez
+   * de reenviarse como las fotos: pesan decenas de MB, y así la descarga va
+   * directa a R2 sin pasar por Vercel. Sin bucket, los sirve `public/informes`.
+   */
+  async redirects() {
+    const base = bucket();
+    return base
+      ? [{ source: `/${REPORTS.prefix}/:path*`, destination: `${base}/${REPORTS.prefix}/:path*`, permanent: false }]
+      : [];
   },
 };
 

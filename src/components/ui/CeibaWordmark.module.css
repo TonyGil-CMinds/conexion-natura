@@ -1,0 +1,7 @@
+.wordmark {
+  display: block;
+  width: var(--ceiba-width, 98px);
+  aspect-ratio: 3.6;
+  background-color: currentColor;
+  mask: url('/journey/ceiba.svg') center / contain no-repeat;
+}

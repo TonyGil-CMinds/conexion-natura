@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { PageFrame } from '@/components/layout/PageFrame';
-import { LegalDocument } from '@/components/sections/LegalDocument';
+import { LegalPage } from '@/features/legal';
 import { getDictionary, isLocale } from '@/i18n';
 import { socialMeta } from '@/config/seo';
 
@@ -25,20 +24,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-/**
- * Aviso de privacidad.
- *
- * Sin filetes interiores: el documento es una columna de lectura y los dos
- * verticales del centro la cruzarían por la mitad, igual que en la agenda.
- */
+/** Aviso de privacidad, con la piel de la lámina tipográfica de CEIBA (`LegalPage`). */
 export default async function PrivacyPage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
 
   return (
-    <PageFrame hasColumnRules={false} locale={locale}>
-      <LegalDocument locale={locale} copy={t.legal.privacy} common={t.legal.common} />
-    </PageFrame>
+    <LegalPage locale={locale} kind="privacy" legal={t.legal}
+      footer={{ partners: t.journey.partners, rights: t.journey.rights }} />
   );
 }

@@ -9,17 +9,19 @@
 /** Todos los álbumes, en el orden de los botones. El script los sube todos. */
 export const GALLERY_ALBUMS = ['quito', 'tanusas'] as const;
 
-export type GalleryAlbum = (typeof GALLERY_ALBUMS)[number];
+export type StoredAlbum = (typeof GALLERY_ALBUMS)[number];
+// LARIS viaja con la web, sin modificar el índice ni el proceso de subida a R2.
+export type GalleryAlbum = StoredAlbum | 'laris';
 
 /**
  * Los que se enseñan, en el orden de los botones. Ocultar uno es quitarlo de
  * aquí: sigue en el bucket y en el índice, pero la página no lo pinta ni lo abre
  * por enlace (un enlace a él cae en el primero).
  */
-export const VISIBLE_ALBUMS: readonly GalleryAlbum[] = ['quito', 'tanusas'];
+export const VISIBLE_ALBUMS: readonly GalleryAlbum[] = ['quito', 'tanusas', 'laris'];
 
 export function isGalleryAlbum(value: unknown): value is GalleryAlbum {
-  return typeof value === 'string' && (GALLERY_ALBUMS as readonly string[]).includes(value);
+  return VISIBLE_ALBUMS.some((album) => album === value);
 }
 
 export const GALLERY = {
@@ -41,7 +43,7 @@ export const GALLERY = {
    */
   source: {
     dir: 'public/img',
-    albums: { quito: 'Quito', tanusas: 'Tanusas' } satisfies Record<GalleryAlbum, string>,
+    albums: { quito: 'Quito', tanusas: 'Tanusas' } satisfies Record<StoredAlbum, string>,
     preview: 'Preview',
     originals: 'Originals',
   },
@@ -80,7 +82,7 @@ export type ManifestPhoto = {
 export type GalleryManifest = {
   version: 1;
   updatedAt: string;
-  albums: Record<GalleryAlbum, ManifestPhoto[]>;
+  albums: Record<StoredAlbum, ManifestPhoto[]>;
 };
 
 /** Lo que recibe el visor: cada pieza con sus direcciones ya resueltas. */

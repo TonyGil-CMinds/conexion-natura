@@ -131,6 +131,7 @@ export function Slideshow({ items, index, onIndexChange, labels, className }: Pr
             alt={i === active ? item.alt : ''}
             className={styles.photo}
             data-active={i === active || undefined}
+            style={{ viewTransitionName: i === active ? `gallery-image-${i}` : undefined }}
             data-video={item.video ? '' : undefined}
             aria-hidden={i !== active}
             // Una vertical va entera: recortada a lo ancho perdía dos tercios.

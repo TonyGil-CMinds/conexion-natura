@@ -1,0 +1,74 @@
+/*
+ * Fija, como la de la ruta, y con su misma medida (`--journey-bar`): la página
+ * deja ese hueco arriba. Entra al cargar —es CSS: el disparo es la carga— y no
+ * al pasar de un documento al otro, porque entonces no se desmonta.
+ */
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  height: var(--journey-bar);
+  padding: 0 var(--journey-gutters-wide);
+  color: var(--journey-green);
+  background: color-mix(in srgb, var(--journey-paper) 88%, transparent);
+  backdrop-filter: blur(14px);
+  animation: drop .9s var(--ease-out-expo) both;
+}
+@keyframes drop {
+  from { translate: 0 -100%; opacity: 0; }
+}
+.brand { --ceiba-width: clamp(84px, 7.6vw, 148px); }
+.switch, .lang {
+  display: flex;
+  align-items: center;
+  font: 500 clamp(.75rem, .85vw, .9375rem)/1.28 var(--unbounded), sans-serif;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.switch {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--journey-green) 9%, transparent);
+}
+.switch a, .lang {
+  position: relative;
+  padding: .8em 1.5em;
+  border-radius: 99px;
+  color: var(--color-dark);
+  transition: color .35s, background-color .3s;
+}
+.switch a:hover, .lang:hover { background: color-mix(in srgb, var(--journey-green) 12%, transparent); }
+/* El texto cambia de color con la píldora, que es la que se desliza por debajo. */
+.switch a[data-selected='true'] { color: var(--journey-paper); background: none; }
+.switch i {
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  background: var(--journey-green);
+}
+.switch span { position: relative; }
+.short { display: none; }
+.lang { gap: .5em; padding-inline: 1em; }
+
+@media (max-width: 1100px) {
+  .long { display: none; }
+  .short { display: inline; }
+}
+@media (max-width: 560px) {
+  /* Centrada en absoluto se pegaba a la marca: aquí va en el flujo, repartida entre marca e idioma. */
+  .switch { position: static; translate: none; }
+  .switch a { padding-inline: 1.05em; }
+  .lang { padding-inline: .6em; }
+  .lang svg { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar { animation: none; }
+}

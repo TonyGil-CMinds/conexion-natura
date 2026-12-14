@@ -1,0 +1,246 @@
+/*
+ * El radar en dos tiempos: una portada centrada con el titular a toda pantalla
+ * y, debajo, qué trae el boletín, con la frase a la izquierda y una tarjeta por
+ * bloque a la derecha. Todo sobre el azul, que es el color de la sección también
+ * en la barra.
+ */
+.radar {
+  --type: clamp(2.5rem, min(8.4vw, 16svh), 10.5rem);
+  background: var(--color-blue);
+  color: var(--journey-white);
+  font-size: var(--journey-body);
+  padding: 0 7vw clamp(4rem, 13vh, 10rem);
+  /* Las fichas giran y crecen: que nada saque barra horizontal. */
+  overflow-x: clip;
+}
+
+.intro {
+  min-height: 100svh;
+  padding: calc(var(--journey-bar) + 4svh) 0 8svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.eyebrow {
+  color: var(--color-lime);
+  font-size: var(--journey-label);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.radar h2 {
+  font: 400 var(--type)/.94 var(--font-cubao), sans-serif;
+  letter-spacing: .003em;
+  margin-block: clamp(1rem, 3svh, 2rem) clamp(1.5rem, 5svh, 3.5rem);
+  text-wrap: balance;
+}
+/*
+ * Máscara de cada palabra. Recorta con `clip-path` y no con `overflow`: un
+ * inline-block con overflow toma como línea base su borde inferior y la palabra
+ * se descolocaría respecto de las fichas. El recorte se abre un poco por arriba
+ * y por abajo porque Cubao se sale de su caja con este interlineado.
+ */
+.word { display: inline-block; clip-path: inset(-.2em -.1em); }
+.word > span { display: inline-block; }
+.intro p {
+  max-width: 34em;
+  font-weight: 450;
+  text-wrap: pretty;
+}
+.cta {
+  margin-top: clamp(1.5rem, 4svh, 2.5rem);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-6);
+  border-radius: 99px;
+  color: var(--journey-ink);
+  background: var(--color-lime);
+  font-size: 1rem;
+  font-weight: 600;
+  /* Al pasar el puntero se rellena de oscuro en círculo desde el icono (`Fill`). */
+  --fill: var(--journey-deep);
+  --fill-ink: var(--color-lime);
+}
+
+/* ── Fichas del titular ─────────────────────────────────────────────
+ * Miden en em, así que escalan con el titular. Sin texto dentro, su línea base
+ * es el borde inferior: se apoyan en la de las letras, como `.bloom` en el hero.
+ */
+.chip {
+  position: relative;
+  display: inline-block;
+  height: .72em;
+  vertical-align: baseline;
+}
+/* El radar: anillos, un barrido que gira y un eco que late cuando lo cruza. */
+.scope {
+  width: 1.16em;
+  border-radius: .13em;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 50%, var(--journey-deep) 0 .035em, transparent .04em),
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 .105em,
+      color-mix(in srgb, var(--journey-deep) 30%, transparent) .105em .118em),
+    var(--journey-mango);
+}
+.scope::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.5em;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  /* Gira a derechas: el borde brillante delante y la estela detrás, en 0° al empezar. */
+  background: conic-gradient(from -75deg, transparent,
+    color-mix(in srgb, var(--journey-sap) 92%, transparent) 75deg, transparent 0);
+  animation: sweep 3.2s linear infinite;
+}
+.scope i {
+  position: absolute;
+  left: 71%;
+  top: 27%;
+  width: .085em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--journey-pink);
+  animation: blip 3.2s ease-out infinite;
+}
+@keyframes sweep { to { rotate: 360deg; } }
+/* El barrido pasa por el eco hacia el 15 % de su vuelta. */
+@keyframes blip {
+  0%, 12% { scale: .4; opacity: .35; box-shadow: 0 0 0 0 var(--journey-pink); }
+  17% { scale: 1.25; opacity: 1; box-shadow: 0 0 0 .05em color-mix(in srgb, var(--journey-pink) 45%, transparent); }
+  60%, 100% { scale: 1; opacity: .55; box-shadow: 0 0 0 .14em transparent; }
+}
+/* Tres bandas apiladas, una por bloque del boletín. */
+.stack { width: 1.02em; }
+.stack i {
+  position: absolute;
+  right: 0;
+  height: .27em;
+  border-radius: .135em 0 0 .135em;
+}
+.stack i:nth-child(1) { top: 0; width: 52%; background: var(--journey-pink); }
+.stack i:nth-child(2) { top: .225em; width: 100%; background: var(--journey-sap); }
+.stack i:nth-child(3) {
+  top: .45em;
+  width: 82%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 .06em, color-mix(in srgb, var(--journey-green) 45%, transparent) .06em .075em),
+    var(--color-lime);
+}
+/* Una píldora con los tres iconos, como un globo de comentario. */
+.badge {
+  width: 1.12em;
+  height: .48em;
+  vertical-align: .12em;
+  border-radius: 99px;
+  background: var(--color-lime);
+}
+.badge::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -.055em;
+  width: .13em;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  rotate: 45deg;
+  border-radius: .025em;
+  background: inherit;
+}
+.badge img {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  width: .34em;
+  height: .34em;
+  border-radius: 50%;
+  box-shadow: 0 0 0 .025em var(--color-lime);
+}
+.badge img:nth-child(1) { left: .08em; }
+.badge img:nth-child(2) { left: .35em; }
+.badge img:nth-child(3) { left: .62em; }
+
+/* ── Qué trae el boletín ──────────────────────────────────────────── */
+.contents {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: var(--space-8) 7vw;
+}
+.statement {
+  position: sticky;
+  top: calc(var(--journey-bar) + 5svh);
+  max-width: 13em;
+  font: 600 clamp(1.5rem, 2.65vw, 3rem)/1.1 var(--host), sans-serif;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.cards { display: grid; gap: clamp(10px, .8vw, 14px); }
+.cards li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(14px, 1.5vw, 26px);
+  padding: clamp(14px, 1.2vw, 20px) clamp(18px, 1.8vw, 30px) clamp(14px, 1.2vw, 20px) clamp(14px, 1.2vw, 20px);
+  border-radius: 20px;
+  color: var(--journey-ink);
+  background: var(--journey-white);
+}
+.thumb {
+  display: grid;
+  place-items: center;
+  width: clamp(56px, 4.6vw, 76px);
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background: var(--color-blue);
+}
+.thumb img { width: 74%; height: auto; }
+.cards h3 {
+  font: 700 clamp(1.125rem, 1.45vw, 1.5rem)/1.15 var(--host), sans-serif;
+  letter-spacing: -.02em;
+  margin-bottom: var(--space-1);
+}
+.cards p {
+  font-size: clamp(.9rem, .95vw, 1rem);
+  font-weight: 450;
+  color: var(--journey-slate);
+  text-wrap: pretty;
+}
+.index {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--journey-mist);
+  font: 600 .85rem/1 var(--host), sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 960px) {
+  /*
+   * La línea más larga, «OPORTUNIDADES» con su píldora, mide unos 9,1 em en
+   * Cubao: a 9,5vw cabe entre los márgenes desde 360px. Más grande, la píldora
+   * caía sola a una tercera línea.
+   */
+  .radar { --type: clamp(2rem, 9.5vw, 6.5rem); padding-inline: var(--journey-gutter); }
+  .intro { padding-top: calc(var(--journey-bar) + 2rem); }
+  .contents { grid-template-columns: 1fr; }
+  .statement { position: static; }
+}
+@media (max-width: 600px) {
+  .cards li { grid-template-columns: auto minmax(0, 1fr); align-items: start; padding-right: clamp(14px, 4vw, 20px); }
+  .thumb { width: 52px; border-radius: 12px; }
+  .index { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scope::before, .scope i { animation: none; }
+  .scope::before { rotate: 40deg; }
+}

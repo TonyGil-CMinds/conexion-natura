@@ -5,3 +5,7 @@
   min-height: 100svh;
   background: var(--color-quito-surface);
 }
+.root[data-page-surface='legal'] {
+  min-height: 100svh;
+  background: var(--journey-paper);
+}

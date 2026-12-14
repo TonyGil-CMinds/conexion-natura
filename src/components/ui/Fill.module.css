@@ -1,0 +1,74 @@
+/*
+ * El círculo es un `::before` del icono y no del botón: así nace donde esté el
+ * icono, al principio, al final o en el centro. Pero se mide contra el botón:
+ * el icono no va posicionado, así que el bloque contenedor del círculo es el
+ * botón y su `200%` es el doble del ancho de la píldora —lo justo para cubrirla
+ * desde un extremo—. Con una medida fija, en las píldoras cortas el círculo las
+ * tapaba entero en el primer cuadro. Lo que lo centra en el icono es la posición
+ * estática dentro de un flex centrado, sin desplazamientos.
+ *
+ * Por eso el icono no puede llevar `transform`, `filter` ni posición: pasaría a
+ * ser el bloque contenedor y el círculo se mediría contra él. Ni opacidad, que lo
+ * haría contexto de apilamiento y el círculo taparía el texto (el botón lo deja
+ * detrás con `isolation` y `z-index: -1`, y lo recorta con `overflow: hidden`).
+ * Lo que se anima es el SVG de dentro.
+ */
+/*
+ * `:not(#_)` sube estas reglas al peso de un id. Los botones traen su color, su
+ * fondo y su transición con hasta tres clases (`.bar:is(…) .gallery`), y el
+ * relleno tiene que ganarles sin que cada uno tenga que retirar las suyas.
+ */
+.fill:not(#_) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color .45s var(--ease-fill), scale .6s var(--ease-bounce);
+}
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.icon::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  /* Radio: el ancho del botón y medio alto, lo que hay del icono a la esquina más lejana. */
+  width: calc(200% + 3em);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fill, var(--color-lime));
+  scale: 0;
+  pointer-events: none;
+  transition: scale .55s var(--ease-fill);
+}
+
+/* Solo con puntero de verdad: en táctil el :hover se queda puesto tras el toque. */
+@media (hover: hover) {
+  .fill:not(#_):hover { color: var(--fill-ink, var(--journey-deep)); }
+  .fill:hover .icon::before { scale: 1; }
+  .fill:hover .icon > * { animation: appear .55s var(--ease-out-back); }
+}
+.fill:not(#_):focus-visible { color: var(--fill-ink, var(--journey-deep)); }
+.fill:focus-visible .icon::before { scale: 1; }
+
+/* El icono se va y vuelve a entrar girando, mientras el círculo sale de él. */
+@keyframes appear {
+  0% { scale: 1; }
+  25% { scale: 0; rotate: 0deg; opacity: 0; }
+  26% { rotate: -100deg; }
+  100% { scale: 1; rotate: 0deg; opacity: 1; }
+}
+
+/* Al pulsar se hunde rápido; al soltar vuelve con la transición de arriba, que se pasa y rebota. */
+.fill:not(#_):active {
+  scale: .92;
+  transition: color .45s var(--ease-fill), scale .12s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill:not(#_), .fill:not(#_):active { transition: color .2s; scale: none; }
+  .icon::before { transition: none; }
+  .fill:hover .icon > * { animation: none; }
+}

@@ -79,3 +79,47 @@ p {
 html:has([data-page-surface='quito']) {
   background: var(--color-quito-surface);
 }
+
+html:has([data-page-surface='journey']) {
+  background: var(--journey-mist);
+  scrollbar-color: var(--journey-green) var(--journey-mist);
+}
+
+::view-transition-group(ceiba-header) {
+  z-index: 3;
+}
+
+::view-transition-group(ceiba-landscape) {
+  animation-duration: .74s;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+::view-transition-old(ceiba-landscape) {
+  animation: ceiba-leave .43s ease-in both;
+}
+
+::view-transition-new(ceiba-landscape) {
+  animation: ceiba-enter .62s .12s var(--ease-out-expo) both;
+}
+
+@keyframes ceiba-leave {
+  to { opacity: 0; transform: scale(1.18); }
+}
+
+@keyframes ceiba-enter {
+  from { opacity: 0; transform: scale(.86); }
+}
+
+::view-transition-group(ceiba-photo) {
+  z-index: 2;
+  animation-duration: .74s;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+  overflow: clip;
+  border-radius: clamp(14px, 1.7vw, 32px);
+}
+
+::view-transition-old(ceiba-photo),
+::view-transition-new(ceiba-photo) {
+  height: 100%;
+  object-fit: cover;
+}

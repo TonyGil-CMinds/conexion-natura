@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { CeibaWordmark } from '@/components/ui/CeibaWordmark';
 import { ThemedImage } from '@/components/ui/ThemedImage';
 import { RegistrationCta } from '@/features/registration';
 import { NAV_LINKS, SITE } from '@/config/site';
@@ -137,8 +138,9 @@ export function MobileMenu({ locale, labels, header, cta, action, items, homeHre
         }}>
         <div className={styles.topbar}>
           <Link href={localePath(locale, homeHref)} aria-label={`${SITE.name} — ${header.home}`}>
-            <ThemedImage dark="/brand/icon-dark-ceibaquito.svg" light="/brand/icon-light-ceibaquito.svg"
-              alt={SITE.name} width={123} height={27} />
+            {homeHref === '/quito' ?
+              <ThemedImage dark="/brand/icon-dark-ceibaquito.svg" light="/brand/icon-light-ceibaquito.svg"
+                alt={SITE.name} width={123} height={27} /> : <CeibaWordmark />}
           </Link>
           <button ref={closeRef} type="button" className={styles.close} onClick={close} aria-label={header.closeMenu}>
             <span className={styles.closeIcon} aria-hidden />

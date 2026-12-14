@@ -8,9 +8,17 @@ import {
   type GalleryAlbum,
   type GalleryManifest,
   type GalleryPhoto,
+  type StoredAlbum,
 } from '../config/gallery';
 
 export type GalleryData = Record<GalleryAlbum, GalleryPhoto[]>;
+type StoredData = Record<StoredAlbum, GalleryPhoto[]>;
+
+const laris = Array.from({ length: 28 }, (_, index): GalleryPhoto => {
+  const id = String(index + 29);
+  const image = `/journey/laris/${id}.webp`;
+  return { id, preview: image, thumb: image, original: image, filename: downloadName('laris', id, 'webp') };
+});
 
 /**
  * Las piezas de la galería, por álbum: fotos y vídeos.
@@ -21,18 +29,20 @@ export type GalleryData = Record<GalleryAlbum, GalleryPhoto[]>;
  * no de la lista de objetos: así añadir fotos es volver a subir, sin desplegar.
  * El índice se guarda en caché unos minutos.
  *
- * En desarrollo, sin R2 configurado —en local las claves no existen: en Vercel
+ * En local, sin R2 configurado —en local las claves no existen: en Vercel
  * son secretas—, se arma con las carpetas de `public/img`, para poder ver la
  * galería antes de subir nada.
  *
  * Devuelve todos los álbumes, también los ocultos: cuáles se enseñan lo decide
  * quien pinta (`VISIBLE_ALBUMS`).
  */
-export async function loadGallery(): Promise<GalleryData | null> {
+export async function loadGallery(): Promise<GalleryData> {
   const base = process.env.R2_PUBLIC_BASE_URL?.replace(/\/+$/, '');
-  if (base) return fromManifest(base);
-  if (process.env.NODE_ENV === 'development') return fromLocalFiles();
-  return null;
+  let albums = base ? await fromManifest(base) : null;
+  if (!albums && (process.env.NODE_ENV === 'development' || (!base && !process.env.VERCEL))) {
+    albums = await fromLocalFiles();
+  }
+  return { quito: [], tanusas: [], ...albums, laris };
 }
 
 /** La dirección del mismo dominio que reenvía a la clave del bucket. */
@@ -40,7 +50,7 @@ function proxied(key: string) {
   return `${GALLERY.proxyPath}/${key.slice(GALLERY.prefix.length + 1)}`;
 }
 
-async function fromManifest(base: string): Promise<GalleryData | null> {
+async function fromManifest(base: string): Promise<StoredData | null> {
   try {
     const response = await fetch(`${base}/${GALLERY.manifestKey}`, { next: { revalidate: 300 } });
     if (!response.ok) return null;
@@ -70,13 +80,13 @@ async function fromManifest(base: string): Promise<GalleryData | null> {
           height: photo.preview.height,
         })),
       ]),
-    ) as GalleryData;
+    ) as StoredData;
   } catch {
     return null;
   }
 }
 
-async function fromLocalFiles(): Promise<GalleryData | null> {
+async function fromLocalFiles(): Promise<StoredData> {
   const { source } = GALLERY;
   const root = path.join(process.cwd(), source.dir);
 
@@ -106,5 +116,5 @@ async function fromLocalFiles(): Promise<GalleryData | null> {
     }),
   );
 
-  return Object.fromEntries(albums) as GalleryData;
+  return Object.fromEntries(albums) as StoredData;
 }

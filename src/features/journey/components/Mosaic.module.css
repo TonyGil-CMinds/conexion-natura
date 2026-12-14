@@ -1,0 +1,35 @@
+/*
+ * Motivo de mosaico que tapaba el pie al entrar. Ya no lo monta nadie: el pie de
+ * Figma no lo lleva.
+ */
+.mosaic {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--journey-ink);
+  pointer-events: none;
+}
+.mosaic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--glass), transparent 20% 68%, var(--glass));
+}
+.mosaic > div {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: max(100vw, 108svh);
+  aspect-ratio: 1280 / 832;
+}
+.mosaic > div > img { position: absolute; width: 38.71%; height: 59.51%; }
+.mosaic > div > img:nth-child(1) { left: 30.88%; top: 43.74%; }
+.mosaic > div > img:nth-child(2) { left: 30.85%; top: -3.49%; }
+.mosaic > div > img:nth-child(3) { left: 61.79%; top: 20.05%; }
+.mosaic > div > img:nth-child(4) { left: -.49%; top: 18.72%; }
+.mosaic span { position: absolute; overflow: hidden; }
+.mosaic span img { position: absolute; max-width: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mosaic { display: none; }
+}

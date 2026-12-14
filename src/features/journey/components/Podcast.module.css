@@ -1,0 +1,365 @@
+/*
+ * Somos Raíces: a la izquierda el logo, el texto y el reproductor, fijos; a la
+ * derecha los episodios como píldoras que crecen al pasar por el centro.
+ * Colores, letras y piezas vienen del sistema del podcast en Figma.
+ */
+.podcast {
+  background: radial-gradient(ellipse at 15% 46%, var(--journey-deep), transparent 52%), var(--journey-forest);
+  padding: calc(var(--journey-bar) + 5vh) 7vw 12vh;
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: start;
+  gap: 6vw;
+}
+.intro {
+  position: sticky;
+  top: calc(var(--journey-bar) + 5vh);
+}
+.label {
+  text-transform: uppercase;
+  font-size: var(--journey-label);
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: var(--raices-lime);
+}
+.title { margin-block: var(--space-5) var(--space-6); }
+/*
+ * Acotado también por alto: con el texto y el reproductor tiene que caber fijo en
+ * la pantalla. La insignia cuelga un 7,8 % del ancho por debajo de la caja del
+ * logo y no pide sitio: el margen se lo guarda.
+ */
+.logo {
+  --size: min(100%, clamp(13rem, 24vw, 26rem), 48svh);
+  width: var(--size);
+  margin-bottom: calc(var(--size) * .08 + var(--space-4));
+  color: var(--raices-lime);
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.intro p { max-width: 34rem; font-size: var(--journey-body); font-weight: 400; }
+.platforms { display: flex; flex-wrap: wrap; gap: var(--space-5); margin: var(--space-5) 0 var(--space-6); }
+.platforms a { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; color: var(--color-lime); }
+.platforms a:hover { text-decoration: underline; }
+.player {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: 34rem;
+  padding: .5rem 1.5rem .5rem .5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--journey-sap) 6%, transparent);
+  transition: border-color .6s, background-color .6s;
+}
+.player[data-playing='true'] {
+  border-color: color-mix(in srgb, var(--raices-lime) 45%, transparent);
+  background: color-mix(in srgb, var(--raices-lime) 9%, transparent);
+}
+/*
+ * El disco: la cara de quien habla sobre la galleta, que gira mientras suena
+ * (`useSpin`). En pausa se apaga y el botón va al centro; al sonar se enciende
+ * y el botón se aparta a la esquina. El `transform` del disco es de GSAP (el
+ * golpe al aterrizar la cara): aquí no se toca.
+ */
+.disc {
+  position: relative;
+  flex-shrink: 0;
+  width: 4.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.disc { --cookie: url(/journey/raices/blob-lime.svg); }
+/* Se apaga con un filtro y no con un velo encima: el velo tendría que seguir la silueta. */
+.lens {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  filter: brightness(.6) saturate(.75);
+  transition: filter .6s var(--ease-out-expo);
+}
+.disc[data-playing='true'] .lens { filter: none; }
+.orbit, .sitter { position: absolute; inset: 0; }
+/* La galleta del disco, algo mayor que la silueta de la cara: al girar asoma por detrás. */
+.orbit .blob { inset: -5%; width: 110%; height: 110%; }
+/*
+ * La cara se recorta con la galleta por abajo y queda libre por arriba: la
+ * cabeza asoma sobre las ondas, como en las piezas del podcast. Las dos capas
+ * de la máscara se suman.
+ */
+.sitter {
+  mask-image: var(--cookie), linear-gradient(var(--journey-ink) 0 0);
+  mask-size: contain, 100% 50%;
+  mask-position: center, top;
+  mask-repeat: no-repeat;
+}
+/* En el disco la galleta de detrás gira: la silueta de la cara, algo menor, no asoma por sus valles. */
+.disc .sitter { mask-size: 88%, 100% 50%; }
+.cue {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -1.125rem 0 0 -1.125rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--raices-ink);
+  background: var(--raices-lime);
+  box-shadow: 0 0 0 3px var(--journey-forest);
+  transition-property: left, top, width, height, margin, background-color;
+  transition-duration: .6s, .6s, .6s, .6s, .6s, .25s;
+  transition-timing-function: var(--ease-out-expo);
+}
+.cue > span { display: grid; place-items: center; }
+.disc[data-playing='true'] .cue {
+  left: 86%;
+  top: 86%;
+  width: 1.625rem;
+  height: 1.625rem;
+  margin: -.8125rem 0 0 -.8125rem;
+}
+.disc:hover .cue { background: var(--raices-glow); }
+/* Pulso «al aire» mientras suena. */
+.disc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--raices-lime);
+  mask: var(--cookie) center / contain no-repeat;
+  opacity: 0;
+  pointer-events: none;
+}
+.disc[data-playing='true']::before { animation: air 2s var(--ease-out-expo) infinite; }
+@keyframes air {
+  from { opacity: .4; scale: 1; }
+  to { opacity: 0; scale: 1.55; }
+}
+.now { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.caption { display: grid; min-width: 0; }
+.player strong, .credit { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.player strong { font: 700 .95rem/1.3 var(--unbounded), sans-serif; letter-spacing: -.01em; }
+.credit { font: 400 .9rem/1.35 var(--outfit), sans-serif; opacity: .8; }
+.seek {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font: 400 var(--journey-label)/1.8 var(--outfit), sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.seek > span { flex-shrink: 0; }
+.intro .alert { margin-top: var(--space-4); font-size: .9rem; color: var(--journey-mango); }
+.credits {
+  display: inline-block;
+  margin-top: var(--space-4);
+  font: 400 .75rem/1.4 var(--outfit), sans-serif;
+  opacity: .5;
+  transition: opacity .25s;
+}
+.credits:hover { opacity: .9; text-decoration: underline; }
+/*
+ * El dock: el reproductor en pequeño, abajo, cuando el grande sale de la
+ * pantalla con algo sonando. Centrado con márgenes y no con `translate`: Framer
+ * escribe el `transform` al subirlo y bajarlo.
+ */
+.dock {
+  position: fixed;
+  z-index: var(--z-header);
+  left: 0;
+  right: 0;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  margin-inline: auto;
+  width: min(calc(100% - 2rem), 15rem);
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  padding: .35rem .3rem .35rem .35rem;
+  border: 1px solid color-mix(in srgb, var(--raices-lime) 40%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--journey-forest) 86%, transparent);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 1.5rem 3rem -1rem var(--glass);
+}
+.marquee {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  font: 700 .8rem/1.35 var(--unbounded), sans-serif;
+  letter-spacing: -.01em;
+}
+.marquee > span { display: flex; column-gap: 2.5rem; }
+.marquee > span > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.marquee > span > span + span { display: none; }
+/* En marcha: las dos copias a su ancho natural y los bordes fundidos. */
+.marquee[data-moving='true'] {
+  mask-image: linear-gradient(90deg, transparent, var(--journey-ink) .5rem, var(--journey-ink) calc(100% - 1rem), transparent);
+}
+.marquee[data-moving='true'] > span { width: max-content; }
+.marquee[data-moving='true'] > span > span { flex-shrink: 0; overflow: visible; }
+.marquee[data-moving='true'] > span > span + span { display: block; }
+.dock .seek { gap: .375rem; font-size: .7rem; }
+.disc.small { width: 3.25rem; }
+.small .cue { width: 1.75rem; height: 1.75rem; margin: -.875rem 0 0 -.875rem; }
+.small[data-playing='true'] .cue { width: 1.25rem; height: 1.25rem; margin: -.625rem 0 0 -.625rem; }
+.small .cue svg { width: 11px; height: 11px; }
+.close {
+  flex-shrink: 0;
+  width: 1.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  opacity: .7;
+  transition: opacity .25s, background-color .25s;
+}
+.close:hover { opacity: 1; background: color-mix(in srgb, var(--journey-sap) 10%, transparent); }
+/* En escritorio, a la esquina de abajo a la derecha: no tapa el centro de lo que se lee. */
+@media (min-width: 801px) and (min-height: 591px) {
+  .dock {
+    left: auto;
+    right: clamp(1rem, 2.4vw, 2.5rem);
+    bottom: clamp(1rem, 2.4vw, 2.5rem);
+    margin: 0;
+  }
+}
+
+.reel {
+  display: grid;
+  gap: clamp(1rem, 2.6svh, 1.75rem);
+  padding-block: 2svh;
+}
+/* Desfase en zigzag, como en un carrete visto de lado. */
+.reel li { --shift: 0%; padding-inline-start: var(--shift); }
+.reel li:nth-child(4n + 1) { --shift: 7%; }
+.reel li:nth-child(4n + 3) { --shift: 13%; }
+.reel li:nth-child(4n + 4) { --shift: 3%; }
+.reel li[data-tone='lime'] {
+  --pill: linear-gradient(126.9deg, var(--raices-glow) 13.85%, var(--raices-lime) 86.15%);
+  --pill-base: var(--raices-lime);
+  --pill-ink: var(--raices-ink);
+}
+.reel li[data-tone='sun'] {
+  --pill: linear-gradient(126.9deg, var(--raices-amber) 13.85%, var(--raices-orange) 86.15%);
+  --pill-base: var(--raices-amber);
+  --pill-ink: var(--raices-clay);
+}
+.reel li[data-tone='clay'] {
+  --pill: linear-gradient(126.9deg, var(--raices-clay) 13.85%, color-mix(in srgb, var(--raices-clay) 62%, var(--raices-ink)) 86.15%);
+  --pill-base: var(--raices-clay);
+  --pill-ink: var(--raices-sun);
+}
+.reel li[data-tone='olive'] {
+  --pill: linear-gradient(126.9deg, var(--raices-olive) 13.85%, color-mix(in srgb, var(--raices-olive) 55%, var(--raices-ink)) 86.15%);
+  --pill-base: var(--raices-olive);
+  --pill-ink: var(--journey-white);
+}
+/* La escala es de GSAP (`useReel`): aquí nada toca `transform`, `scale` ni `translate`. */
+.reel button {
+  width: min(100%, 37rem);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(.875rem, 1.5vw, 1.5rem);
+  padding: clamp(.4rem, .6vw, .625rem);
+  padding-inline-end: clamp(1rem, 1.8vw, 1.75rem);
+  border-radius: 999px;
+  color: var(--pill-ink);
+  background: var(--pill);
+  text-align: left;
+  box-shadow: 0 1.25rem 2.5rem -1.25rem var(--glass);
+  transition: box-shadow .3s;
+}
+.reel button[aria-current] {
+  box-shadow: 0 0 0 3px var(--journey-forest), 0 0 0 6px var(--raices-sun), 0 1.25rem 2.5rem -1.25rem var(--glass);
+}
+/* Sin círculo detrás: la forma es la galleta (`--cookie`, la misma mancha que se pinta). */
+.face {
+  position: relative;
+  width: clamp(4.5rem, 7.6vw, 8.25rem);
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+.blob {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.portrait {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  transition: scale .5s var(--ease-out-expo);
+  transform-origin: 50% 30%;
+}
+.reel button:hover .portrait { scale: 1.06; }
+.mark { position: absolute; inset: 22%; }
+.copy { display: grid; justify-items: start; gap: .35rem; min-width: 0; }
+.copy strong { font: 700 clamp(1rem, 1.42vw, 1.5rem)/1.18 var(--unbounded), sans-serif; letter-spacing: -.015em; text-wrap: balance; }
+.guest { font: 400 clamp(.875rem, 1vw, 1.0625rem)/1.3 var(--outfit), sans-serif; }
+.guest span { opacity: .75; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chip {
+  padding: .35em .95em;
+  border-radius: 999px;
+  font: 600 clamp(.625rem, .72vw, .75rem)/1.2 var(--unbounded), sans-serif;
+  text-transform: uppercase;
+  color: var(--raices-clay);
+  background: var(--raices-sun);
+}
+.play {
+  width: clamp(2.5rem, 3vw, 3.125rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--pill-base);
+  background: var(--pill-ink);
+  transition: scale .3s var(--ease-out-expo);
+}
+.reel button:hover .play { scale: 1.1; }
+/* Ecualizador de la píldora que suena. */
+.bars { display: flex; align-items: center; gap: 2px; height: 16px; }
+.bars i {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  animation: level .9s ease-in-out infinite alternate;
+}
+.bars i:nth-child(2) { animation-duration: .62s; animation-delay: -.3s; }
+.bars i:nth-child(3) { animation-duration: .78s; animation-delay: -.5s; }
+.bars i:nth-child(4) { animation-duration: .55s; animation-delay: -.15s; }
+@keyframes level {
+  from { scale: 1 .22; }
+  to { scale: 1 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bars i { animation: none; scale: 1 .6; }
+  .disc[data-playing='true']::before { animation: none; }
+}
+
+@media (max-width: 800px), (max-height: 590px) {
+  .podcast {
+    display: flex;
+    flex-direction: column;
+    padding: calc(var(--journey-bar) + 2rem) var(--journey-gutter) 4rem;
+    gap: var(--space-6);
+  }
+  .intro { position: static; }
+  .logo { --size: min(72%, 19rem); }
+  .platforms { gap: var(--space-3); font-size: .89rem; }
+  .reel { padding-block: 0; }
+  .reel li:nth-child(n) { --shift: 0%; }
+  .reel button { width: 100%; gap: .75rem; }
+  .face { width: 4.25rem; }
+  .disc { width: 4rem; }
+  .player { padding-right: 1.125rem; }
+  .copy strong { font-size: .95rem; }
+  .guest { font-size: .85rem; }
+}
