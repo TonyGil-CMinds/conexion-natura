@@ -143,6 +143,7 @@ export const es = {
       laris: 'LARIS',
       quito: 'Quito',
       tanusas: 'Tanusas',
+      cop30: 'COP30',
     },
     photoAlt: '{album}, foto {n} de {total}',
     position: '{n} de {total}',

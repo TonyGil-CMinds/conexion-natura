@@ -15,6 +15,8 @@ const paths = {
   play: 'M6 4v16l14-8Z',
   pause: 'M6 4h3v16H6zM15 4h3v16h-3z',
   wave: 'M2 10v4m5-8v12m5-16v20m5-15v10m5-7v4',
+  sound: 'M4 9h4l5-4v14l-5-4H4zM16.5 9a4 4 0 0 1 0 6M19.5 6a8 8 0 0 1 0 12',
+  muted: 'M4 9h4l5-4v14l-5-4H4zM16 9.5l5 5M21 9.5l-5 5',
 };
 
 export function Icon({ name, size = 20 }: { name: keyof typeof paths; size?: number }) {

@@ -6,7 +6,8 @@
   position: relative;
   overflow-anchor: none;
 }
-.route[data-expanded='false'] { height: calc(100svh + 248vw); }
+/* El recorrido crece con el trazo: 3500 unidades de `RouteLine` son 250vw de mapa. */
+.route[data-expanded='false'] { height: calc(100svh + 284vw); }
 .viewport {
   position: sticky;
   top: 0;
@@ -36,10 +37,16 @@
   inset: calc(var(--journey-bar) + 7svh) 0 calc(var(--tray) + 5svh);
   mask-image: linear-gradient(90deg, transparent, black 7% 93%, transparent);
 }
+/*
+ * `--span` es el ancho del trazo de escritorio (el viewBox de `RouteLine`): las
+ * entradas se colocan en sus unidades (`--x`), y cada 100 son 1/14 de pantalla.
+ * Para alargar la ruta se cambia aquí y en el viewBox, y se desplaza lo de después.
+ */
 .map {
+  --span: 3500;
   position: relative;
   height: 100%;
-  width: calc(100% * 30 / 14);
+  width: calc(100% * var(--span) / 1400);
   will-change: transform;
 }
 .line, .mobileLine { position: absolute; width: 100%; height: 100%; inset: 0; pointer-events: none; }
@@ -56,7 +63,7 @@
 .finale {
   position: absolute;
   inset: 0 auto 0 100%;
-  width: calc(100% * 14 / 30);
+  width: calc(100% * 1400 / var(--span));
   display: grid;
   place-items: center;
   isolation: isolate;
@@ -149,10 +156,12 @@
   to { transform: translate(9px, -13px); }
 }
 .wash { opacity: .28; }
-.wash > * { opacity: clamp(0, calc((var(--draw, 0) - .17) * 36), 1); }
-.wash > :nth-child(2) { opacity: clamp(0, calc((var(--draw, 0) - .42) * 36), 1); }
-.wash > :nth-child(3) { opacity: clamp(0, calc((var(--draw, 0) - .53) * 36), 1); }
-.wash > :nth-child(4) { opacity: clamp(0, calc((var(--draw, 0) - .8) * 36), 1); }
+/* Cada mancha aparece cuando el trazo llega a su canto izquierdo: su x sobre `--span`. */
+.wash > * { opacity: clamp(0, calc((var(--draw, 0) - .146) * 36), 1); }
+.wash > :nth-child(2) { opacity: clamp(0, calc((var(--draw, 0) - .303) * 36), 1); }
+.wash > :nth-child(3) { opacity: clamp(0, calc((var(--draw, 0) - .506) * 36), 1); }
+.wash > :nth-child(4) { opacity: clamp(0, calc((var(--draw, 0) - .598) * 36), 1); }
+.wash > :nth-child(5) { opacity: clamp(0, calc((var(--draw, 0) - .825) * 36), 1); }
 .entry, .podcast {
   position: absolute;
   translate: -50% -50%;
@@ -167,15 +176,18 @@
   line-height: 1.24;
   font-weight: 450;
   letter-spacing: -.022em;
+  left: calc(var(--x) / var(--span) * 100%);
 }
-.entry[data-stop="cali"] { left: 9.67%; top: 46%; --w: 20vw; }
-.podcast { left: 22.2%; top: 24%; --accent: var(--journey-pink); --w: min(9vw, 17svh); }
+.entry[data-stop="cali"] { --x: 290; top: 46%; --w: 20vw; }
+.podcast { --x: 666; top: 24%; --accent: var(--journey-pink); --w: min(9vw, 17svh); }
 /* Bajo el trazo, frente a Somos Raíces: los dos nacieron en Cali. */
-.entry[data-milestone="consejo"] { left: 22.2%; top: 77%; --accent: var(--journey-green); --w: 13vw; }
-.entry[data-stop="lima"] { left: 34.5%; top: 68%; --accent: var(--journey-green); --w: 16vw; }
-.entry[data-stop="bogota"] { left: 50%; top: 36%; --accent: var(--color-blue); --w: 17.2vw; }
-.entry[data-stop="quito"] { left: 66.33%; top: 64%; --accent: var(--journey-green); --w: 20vw; }
-.entry[data-stop="tanusas"] { left: 90%; top: 46%; --accent: var(--journey-pink); --w: 21.5vw; }
+.entry[data-milestone="consejo"] { --x: 666; top: 77%; --accent: var(--journey-green); --w: 13vw; }
+/* Sobre la curva que baja al Amazonas (el círculo verde de `RouteLine`). */
+.entry[data-stop="cop30"] { --x: 1080; top: 35%; --accent: var(--journey-pink); --w: 18vw; }
+.entry[data-stop="lima"] { --x: 1535; top: 68%; --accent: var(--journey-green); --w: 16vw; }
+.entry[data-stop="bogota"] { --x: 2000; top: 36%; --accent: var(--color-blue); --w: 17.2vw; }
+.entry[data-stop="quito"] { --x: 2490; top: 64%; --accent: var(--journey-green); --w: 20vw; }
+.entry[data-stop="tanusas"] { --x: 3200; top: 46%; --accent: var(--journey-pink); --w: 21.5vw; }
 .picture {
   position: relative;
   width: min(var(--w), 43svh);
@@ -365,8 +377,8 @@
     font-size: 1rem;
     align-items: start;
   }
-  /* Alternan a un lado y otro; el Consejo, entre Somos Raíces y Lima, desplaza el turno de las que siguen. */
-  .map :is(.podcast, [data-stop='lima'], [data-stop='quito']) { align-self: flex-end; align-items: end; }
+  /* Alternan a un lado y otro, en el orden del documento: un hito o una parada nueva desplaza el turno. */
+  .map :is(.podcast, [data-stop='cop30'], [data-stop='bogota'], [data-stop='tanusas']) { align-self: flex-end; align-items: end; }
   .map .podcast { --w: min(35vw, 145px); }
   .picture { width: var(--w); }
   .caption { padding: 6px 8px; }

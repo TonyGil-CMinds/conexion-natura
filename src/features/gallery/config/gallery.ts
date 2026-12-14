@@ -7,7 +7,7 @@
  */
 
 /** Todos los álbumes, en el orden de los botones. El script los sube todos. */
-export const GALLERY_ALBUMS = ['quito', 'tanusas'] as const;
+export const GALLERY_ALBUMS = ['quito', 'tanusas', 'cop30'] as const;
 
 export type StoredAlbum = (typeof GALLERY_ALBUMS)[number];
 // LARIS viaja con la web, sin modificar el índice ni el proceso de subida a R2.
@@ -18,7 +18,7 @@ export type GalleryAlbum = StoredAlbum | 'laris';
  * aquí: sigue en el bucket y en el índice, pero la página no lo pinta ni lo abre
  * por enlace (un enlace a él cae en el primero).
  */
-export const VISIBLE_ALBUMS: readonly GalleryAlbum[] = ['quito', 'tanusas', 'laris'];
+export const VISIBLE_ALBUMS: readonly GalleryAlbum[] = ['quito', 'tanusas', 'laris', 'cop30'];
 
 export function isGalleryAlbum(value: unknown): value is GalleryAlbum {
   return VISIBLE_ALBUMS.some((album) => album === value);
@@ -43,7 +43,7 @@ export const GALLERY = {
    */
   source: {
     dir: 'public/img',
-    albums: { quito: 'Quito', tanusas: 'Tanusas' } satisfies Record<StoredAlbum, string>,
+    albums: { quito: 'Quito', tanusas: 'Tanusas', cop30: 'COP30' } satisfies Record<StoredAlbum, string>,
     preview: 'Preview',
     originals: 'Originals',
   },

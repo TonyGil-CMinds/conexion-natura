@@ -4,7 +4,7 @@ import gsap from 'gsap';
 import { flushSync } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import type { Locale } from '@/i18n';
-import { art, ease, milestones, stopOf, stops, type Chapter, type Copy, type Stop } from '../config/journey';
+import { art, ease, isMilestone, milestones, stopOf, stops, type Chapter, type Copy, type Stop, type Videos } from '../config/journey';
 import { useRouteScroll } from '../hooks/useRouteScroll';
 import { Details } from './Details';
 import { RouteLine } from './RouteLine';
@@ -12,10 +12,10 @@ import { Icon } from './Icon';
 import s from './Timeline.module.css';
 
 export type RouteHandle = { navigate: (stop?: Stop) => void; collapse: () => void };
-type Props = { copy: Copy; locale: Locale; ref: Ref<RouteHandle> };
+type Props = { copy: Copy; locale: Locale; ref: Ref<RouteHandle>; videos?: Videos };
 const last = stops.length - 1;
 
-export function Timeline({ copy, locale, ref }: Props) {
+export function Timeline({ copy, locale, ref, videos }: Props) {
   const [story, setStory] = useState<Chapter | null>(null);
   const [indexOpen, setIndexOpen] = useState(false);
   const { route, viewport, track, finale, slider, active, move, sync, range } = useRouteScroll(!!story);
@@ -103,6 +103,8 @@ export function Timeline({ copy, locale, ref }: Props) {
   }
 
   const current = copy.stops[stops[Math.min(active, last)]];
+  // La regla salta por años: el de 2026 lleva a su primera parada.
+  const later = stops.findIndex((id) => copy.stops[id].date.endsWith('2026'));
   return (
     <section className={s.route} id="ruta" ref={route} aria-label={copy.nav.ruta} data-expanded={!!story}>
       <div className={s.viewport} ref={viewport} hidden={!!story}>
@@ -191,7 +193,7 @@ export function Timeline({ copy, locale, ref }: Props) {
             </motion.div>}
           </AnimatePresence>
           <div className={s.ruler}>
-            <button data-current={active === 0} onClick={() => move(0)}>2025</button>
+            <button data-current={active < later} onClick={() => move(0)}>2025</button>
             <div className={s.dots}>
               <input ref={slider} type="range" min={0} max={stops.length} step=".01" defaultValue={0}
                 aria-label={copy.nav.ruta} aria-valuetext={active > last ? copy.finale : current.place + ' ' + current.date}
@@ -215,7 +217,7 @@ export function Timeline({ copy, locale, ref }: Props) {
                 </button>
               </div>
             </div>
-            <button data-current={active > 0} onClick={() => move(1)}>2026</button>
+            <button data-current={active >= later} onClick={() => move(later)}>2026</button>
           </div>
           <button className={s.grid} aria-expanded={indexOpen} aria-label={copy.index}
             onClick={() => setIndexOpen(!indexOpen)}>
@@ -225,7 +227,8 @@ export function Timeline({ copy, locale, ref }: Props) {
           </button>
         </div>
       </div>
-      {story && <Details story={story} copy={copy} locale={locale} close={() => change(null)} />}
+      {story && <Details story={story} copy={copy} locale={locale} close={() => change(null)}
+        video={isMilestone(story) ? undefined : videos?.[story]} />}
     </section>
   );
 }

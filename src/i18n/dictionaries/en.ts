@@ -119,6 +119,7 @@ export const en: Dictionary = {
       laris: 'LARIS',
       quito: 'Quito',
       tanusas: 'Tanusas',
+      cop30: 'COP30',
     },
     photoAlt: '{album}, photo {n} of {total}',
     position: '{n} of {total}',

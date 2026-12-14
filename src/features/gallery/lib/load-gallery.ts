@@ -42,7 +42,8 @@ export async function loadGallery(): Promise<GalleryData> {
   if (!albums && (process.env.NODE_ENV === 'development' || (!base && !process.env.VERCEL))) {
     albums = await fromLocalFiles();
   }
-  return { quito: [], tanusas: [], ...albums, laris };
+  // Un álbum que aún no está en el índice del bucket llega vacío, y la página no lo enseña.
+  return { quito: [], tanusas: [], cop30: [], ...albums, laris };
 }
 
 /** La dirección del mismo dominio que reenvía a la clave del bucket. */

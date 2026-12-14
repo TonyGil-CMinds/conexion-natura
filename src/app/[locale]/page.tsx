@@ -1,3 +1,4 @@
+import { loadGallery } from '@/features/gallery';
 import { Journey } from '@/features/journey';
 import { getDictionary, isLocale } from '@/i18n';
 import { notFound } from 'next/navigation';
@@ -7,5 +8,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) notFound();
   const t = getDictionary(locale);
 
-  return <Journey locale={locale} copy={t.journey} header={t.header} />;
+  // El vídeo de Quito es el de su álbum de la galería: el mismo archivo y la misma portada.
+  const recap = (await loadGallery()).quito.find((item) => item.video);
+  const videos = recap?.video ?
+    { quito: { src: recap.video, poster: recap.preview, title: t.journey.film.titles.quito } } : {};
+
+  return <Journey locale={locale} copy={t.journey} header={t.header} videos={videos} />;
 }

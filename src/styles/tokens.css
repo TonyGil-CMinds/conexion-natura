@@ -307,6 +307,8 @@
   --header-side: 222px;
 
   --z-header: 50;
+  /* El vídeo a pantalla completa tapa la cabecera; el loader y la transición, a él. */
+  --z-player: 90;
   --z-loader: 100;
   --z-transition: 110;
   /* El aviso pasajero va por encima de todo, incluida la transición. */

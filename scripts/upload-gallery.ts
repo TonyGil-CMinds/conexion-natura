@@ -139,7 +139,7 @@ async function main() {
   const manifest: GalleryManifest = {
     version: 1,
     updatedAt: new Date().toISOString(),
-    albums: { quito: [], tanusas: [] },
+    albums: { quito: [], tanusas: [], cop30: [] },
   };
   const scanned = await Promise.all(GALLERY_ALBUMS.map(async (album) => [album, await scanAlbum(album)] as const));
 

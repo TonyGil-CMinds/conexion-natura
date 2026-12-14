@@ -43,6 +43,26 @@ export const journeyEn = {
         'That gathering also gave rise to Somos Raíces, a podcast that carries local voices and knowledge beyond the summit.',
       ],
     },
+    cop30: {
+      place: 'Belém', country: 'Brazil', date: '18–19 Nov 2025', event: 'CEIBA at COP30',
+      title: 'The CEIBA Network opens its doors',
+      paragraphs: [
+        'In the COP30 Green Zone we introduced the CEIBA Council and launched the CEIBA Network, an open community of practice for everyone working on innovation and investment for biodiversity and natural capital. We showcased community-rooted biocultural solutions, pioneering finance mechanisms and purpose-driven technologies. The session closed with a networking gathering co-hosted by Council members.',
+        'The next day, a dialogue explored how AI rooted in context and responsibility, together with biocultural collaborations, can scale nature-positive impact. It was anchored by an Indigenous leader’s perspective on data sovereignty, free, prior and informed consent in business, and nature-related financial benefits.',
+      ],
+      sessions: [
+        {
+          when: '18 Nov · IDB Tent, Green Zone',
+          title: 'CEIBA: Innovation and Investment for Biodiversity and Natural Capital in Latin America and the Caribbean',
+          people: 'Hosted by Constanza Gómez Mont (NaturaTech LAC), with Josefina Klinger (Mano Cambiada), Rodrigo Rodríguez, Lola Cabnal (Council of Indigenous Women and Biodiversity) and Juan David (Latimpacto) as co-hosts.',
+        },
+        {
+          when: '19 Nov · IDB Pavilion, Green Zone',
+          title: 'AI for Biodiversity and New Codes for the Bioeconomy',
+          people: 'With Constanza Gómez Mont (NaturaTech LAC), César Buenadicha (IDB Lab), Lola Cabnal (Council of Indigenous Women and Biodiversity), Edwin Gómez Medrano (IA GROSS), Anna Aranha (Quintessa) and WarīNkwī Flores (Kinray Hub).',
+        },
+      ],
+    },
     lima: {
       place: 'Lima', country: 'Peru', date: '17–20 Feb 2026', event: 'ICTC · Conservation technology',
       title: 'Who decides how technology is used?',
@@ -88,6 +108,11 @@ export const journeyEn = {
         'This process will produce a Recommendations Report and Regional Roadmap that captures collective intelligence and steers action toward regenerative and equitable development models.',
       ],
     },
+  },
+  film: {
+    watch: 'Watch video', play: 'Play', pause: 'Pause', mute: 'Mute', unmute: 'Unmute',
+    close: 'Close video', seek: 'Video position',
+    titles: { quito: 'Recap · CEIBA Welcome to Quito' },
   },
   podcast: {
     label: 'Podcast · Season 1', title: 'Somos Raíces',

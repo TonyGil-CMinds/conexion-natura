@@ -7,7 +7,7 @@ import { fill, FillIcon } from '@/components/ui/Fill';
 import Link from 'next/link';
 import { AnimatePresence, LayoutGroup, MotionConfig, motion, useReducedMotion } from 'framer-motion';
 import { localePath, type Dictionary, type Locale } from '@/i18n';
-import { ease, sections, type Copy, type Stop } from '../config/journey';
+import { ease, sections, type Copy, type Stop, type Videos } from '../config/journey';
 import { Hero } from './Hero';
 import { Icon } from './Icon';
 import { Timeline, type RouteHandle } from './Timeline';
@@ -16,9 +16,10 @@ import { Podcast } from './Podcast';
 import { Radar } from './Radar';
 import s from './Journey.module.css';
 
-type Props = { locale: Locale; copy: Copy; header: Dictionary['header'] };
+/** `videos`: los vídeos de las paradas, que salen de la galería en el servidor. */
+type Props = { locale: Locale; copy: Copy; header: Dictionary['header']; videos?: Videos };
 
-export function Journey({ locale, copy, header }: Props) {
+export function Journey({ locale, copy, header, videos }: Props) {
   const [active, setActive] = useState<typeof sections[number]>('inicio');
   const [atFooter, setAtFooter] = useState(false);
   const [menu, setMenu] = useState(false);
@@ -108,7 +109,7 @@ export function Journey({ locale, copy, header }: Props) {
           </header>
           <main>
             <Hero copy={copy} onExplore={(id) => go('ruta', id)} />
-            <Timeline ref={timeline} copy={copy} locale={locale} />
+            <Timeline ref={timeline} copy={copy} locale={locale} videos={videos} />
             <Podcast copy={copy.podcast} />
             <Radar copy={copy.radar} community={copy.links.community} />
           </main>

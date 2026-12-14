@@ -1,32 +1,48 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 import { localePath, type Locale } from '@/i18n';
-import { art, ease, isMilestone, materials, stopOf, type Chapter, type Copy } from '../config/journey';
+import { art, ease, isMilestone, materials, stopOf, type Chapter, type Copy, type Video } from '../config/journey';
+import { Film } from './Film';
 import { Icon } from './Icon';
 import { SocialIcon } from './SocialIcon';
 import s from './Details.module.css';
 import { fill, FillIcon } from '@/components/ui/Fill';
 
-type Props = { locale: Locale; story: Chapter; copy: Copy; close: () => void };
+type Props = { locale: Locale; story: Chapter; copy: Copy; close: () => void; video?: Video };
 
 // La foto de en medio. El Consejo no la lleva: su única foto ya es la portada.
 const extra: Partial<Record<Chapter, string>> = {
   cali: '/journey/podcast.jpg',
+  cop30: '/journey/cop30-red.webp',
   lima: '/journey/foliage.png',
   bogota: '/journey/laris/49.webp',
   quito: '/journey/get.webp',
   tanusas: '/journey/evening.webp',
 };
 
-export function Details({ locale, story, copy, close }: Props) {
+export function Details({ locale, story, copy, close, video }: Props) {
   // Un hito toma lugar y fecha de su parada; título y texto son suyos.
   const where = copy.stops[stopOf(story)];
   const stop = isMilestone(story) ? copy.milestones[story] : copy.stops[story];
   const [first, ...rest] = stop.paragraphs;
   const links = Object.entries(materials[story]);
   const reduced = useReducedMotion();
+  const cover = useRef<HTMLSpanElement>(null);
+  const [coverInView, setCoverInView] = useState(true);
+
+  // El botón de cerrar se va cuando la portada sale de la vista. La barra de
+  // arriba la tapa, así que cuenta como fuera: su alto es el relleno de la ficha.
+  useEffect(() => {
+    const element = cover.current!;
+    const bar = parseFloat(getComputedStyle(element.closest('article')!).paddingTop) || 0;
+    const observer = new IntersectionObserver(([entry]) => setCoverInView(entry.isIntersecting),
+      { rootMargin: `-${bar}px 0px 0px 0px` });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     const escape = (event: KeyboardEvent) => {
       const bounds = document.getElementById('ruta')?.getBoundingClientRect();
@@ -38,14 +54,15 @@ export function Details({ locale, story, copy, close }: Props) {
 
   return (
     <article className={s.detail} aria-labelledby="story-title">
-      <button className={s.close} type="button" onClick={close} aria-label={copy.collapse} title={copy.collapse}>
+      <button className={s.close} type="button" onClick={close} aria-label={copy.collapse} title={copy.collapse}
+        data-hidden={!coverInView}>
         <Icon name="collapse" size={24} />
       </button>
       <div className={s.banner}>
         <svg aria-hidden viewBox="0 0 1440 450" preserveAspectRatio="none">
           <path d="M-40 278Q306 494 714 215T1480 101" vectorEffect="non-scaling-stroke" />
         </svg>
-        <span className={s.cover} data-cover="">
+        <span ref={cover} className={s.cover} data-cover="">
           <Image fill sizes="(max-width: 800px) 80vw, 38vw" alt={isMilestone(story) ? copy.milestones[story].alt : ''} src={art[story]} loading="eager" />
         </span>
         <a href="#story-body" aria-label={copy.open} onClick={(event) => {
@@ -64,7 +81,18 @@ export function Details({ locale, story, copy, close }: Props) {
             sizes="(max-width: 640px) 85vw, 560px" />
         </motion.div>}
         {rest.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        {/* El vídeo va tras el texto del encuentro que cuenta (en Quito, el cóctel del Jardín Botánico). */}
+        {video && <Film video={video} copy={copy.film} />}
         {story === 'lima' && <p><strong>{copy.links.speakers}</strong><br />{copy.stops.lima.speakers}</p>}
+        {story === 'cop30' && <ul className={s.sessions}>
+          {copy.stops.cop30.sessions.map((session) => (
+            <li key={session.title}>
+              <span>{session.when}</span>
+              <strong>{session.title}</strong>
+              <p>{session.people}</p>
+            </li>
+          ))}
+        </ul>}
         {links.length > 0 && <div className={s.links}>
           {links.map(([key, href]) => {
             const label = copy.links[key as keyof Copy['links']];

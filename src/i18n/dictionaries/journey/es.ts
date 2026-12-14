@@ -43,6 +43,27 @@ export const journeyEs = {
         'En ese encuentro también comenzó Somos Raíces. El podcast lleva las voces y los saberes de los territorios más allá de la cumbre.',
       ],
     },
+    cop30: {
+      place: 'Belém', country: 'Brasil', date: '18–19 nov 2025', event: 'CEIBA en la COP30',
+      title: 'La Red CEIBA abre sus puertas',
+      paragraphs: [
+        'En la Zona Verde de la COP30 presentamos el Consejo CEIBA y lanzamos la Red CEIBA, una comunidad de práctica abierta a quienes trabajan en innovación e inversión para la biodiversidad y el capital natural. Mostramos soluciones bioculturales nacidas en las comunidades, mecanismos de financiamiento pioneros y tecnologías con propósito. La sesión cerró con un encuentro guiado por integrantes del Consejo.',
+        'Al día siguiente, un diálogo exploró cómo la inteligencia artificial, cuando parte del contexto y de la responsabilidad, y las colaboraciones bioculturales pueden escalar el impacto positivo para la naturaleza. Lo ancló la mirada de una lideresa indígena sobre la soberanía de los datos, el consentimiento libre, previo e informado en los negocios y los beneficios financieros ligados a la naturaleza.',
+      ],
+      // Las dos sesiones, con quién estuvo en cada una: `Details` las pinta bajo el texto.
+      sessions: [
+        {
+          when: '18 nov · Carpa del BID, Zona Verde',
+          title: 'CEIBA: innovación e inversión para la biodiversidad y el capital natural en América Latina y el Caribe',
+          people: 'Presentó Constanza Gómez Mont (NaturaTech LAC), con Josefina Klinger (Mano Cambiada), Rodrigo Rodríguez, Lola Cabnal (Consejo de Mujeres Indígenas y Biodiversidad) y Juan David (Latimpacto) como coanfitriones.',
+        },
+        {
+          when: '19 nov · Pabellón del BID, Zona Verde',
+          title: 'IA para la biodiversidad y nuevos códigos para la bioeconomía',
+          people: 'Con Constanza Gómez Mont (NaturaTech LAC), César Buenadicha (BID Lab), Lola Cabnal (Consejo de Mujeres Indígenas y Biodiversidad), Edwin Gómez Medrano (IA GROSS), Anna Aranha (Quintessa) y WarīNkwī Flores (Kinray Hub).',
+        },
+      ],
+    },
     lima: {
       place: 'Lima', country: 'Perú', date: '17–20 feb 2026', event: 'ICTC · Tecnología para la conservación',
       title: '¿Quién decide cómo usar la tecnología?',
@@ -89,6 +110,12 @@ export const journeyEs = {
         'De este proceso surgirá un Informe de Recomendaciones y Hoja de Ruta Regional, que capture la inteligencia colectiva y oriente la acción hacia modelos de desarrollo regenerativo y equitativo.',
       ],
     },
+  },
+  // El reproductor de vídeo de las fichas (`Film`). Los títulos, por parada.
+  film: {
+    watch: 'Ver video', play: 'Reproducir', pause: 'Pausar', mute: 'Silenciar', unmute: 'Activar sonido',
+    close: 'Cerrar el video', seek: 'Posición del video',
+    titles: { quito: 'Recap · CEIBA Welcome to Quito' },
   },
   podcast: {
     label: 'Podcast · Temporada 1', title: 'Somos Raíces',

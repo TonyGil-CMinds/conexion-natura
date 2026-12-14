@@ -19,12 +19,37 @@
   top: calc(var(--journey-bar) + 1.5svh);
   z-index: 1;
   margin: 1.5svh var(--journey-gutters-wide) 0 auto;
+  transition: color .3s, background .3s, transform .5s var(--ease-out-expo),
+    opacity .35s, scale .5s var(--ease-out-expo), visibility 0s;
+}
+/* Solo acompaña mientras se ve la portada; abajo cierra el botón del final. */
+.close[data-hidden='true'] {
+  opacity: 0;
+  scale: .6;
+  visibility: hidden;
+  pointer-events: none;
+  transition: color .3s, background .3s, transform .5s var(--ease-out-expo),
+    opacity .35s, scale .5s var(--ease-out-expo), visibility 0s .35s;
 }
 .back { margin: 4rem auto 0; }
 .close:hover, .back:hover { color: var(--journey-white); background: var(--accent); transform: scale(1.1); }
 .banner { view-transition-name: ceiba-landscape; position: relative; display: grid; place-items: center; }
 .banner > svg { width: 100%; height: 118%; position: absolute; inset: -9% 0; fill: none; stroke: var(--journey-ink); stroke-width: 2.4px; }
-.banner a { position: absolute; right: var(--journey-gutters-wide); bottom: -22%; color: var(--journey-green); }
+.banner a {
+  position: absolute;
+  right: var(--journey-gutters-wide);
+  bottom: -36%;
+  color: var(--journey-green);
+  animation: nudge 2.2s var(--ease-fill) infinite;
+}
+/* La flecha cae y vuelve, con una pausa: invita a bajar sin moverse sin parar. */
+@keyframes nudge {
+  0%, 60%, 100% { translate: 0 0; }
+  30% { translate: 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner a { animation: none; }
+}
 .cover {
   display: block;
   width: clamp(340px, min(37vw, 63svh), 730px);
@@ -63,6 +88,12 @@
   border-radius: 22px;
 }
 .extra[data-story='cali'] { width: min(320px, 75%); aspect-ratio: 1; }
+/* Las sesiones de un encuentro con varias: cuándo, cuál y quién estuvo. */
+.sessions { display: grid; gap: 1.6em; margin: 2.6em 0 0; padding: 0; list-style: none; text-align: left; }
+.sessions li { padding-left: 1em; border-left: 2px solid var(--color-lime); }
+.sessions span { display: block; font-size: .8em; color: var(--journey-slate); }
+.sessions strong { display: block; margin: .2em 0 .35em; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+.sessions p { margin: 0; font-size: .9em; line-height: 1.55; }
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 3rem auto 0; justify-content: center; }
 .links a {
   display: inline-flex;

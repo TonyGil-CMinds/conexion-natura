@@ -3,7 +3,7 @@ import { reportHref } from '@/config/reports';
 
 export type Copy = Dictionary['journey'];
 export const sections = ['inicio', 'ruta', 'podcast', 'radar'] as const;
-export const stops = ['cali', 'lima', 'bogota', 'quito', 'tanusas'] as const;
+export const stops = ['cali', 'cop30', 'lima', 'bogota', 'quito', 'tanusas'] as const;
 export type Stop = typeof stops[number];
 // Lo que nació en una parada: va en la ruta junto a ella y abre su propia ficha,
 // pero no es una parada (ni cuenta en la regla ni en el índice).
@@ -17,6 +17,7 @@ export const stopOf = (key: Chapter): Stop => isMilestone(key) ? milestones[key]
 export const art = {
   cali: '/hero/CEIBA DIA 1 202518.jpg',
   consejo: '/journey/consejo.webp',
+  cop30: '/journey/cop30.webp',
   lima: '/journey/crown.png',
   bogota: '/journey/laris/37.webp',
   quito: '/journey/quito.webp',
@@ -33,15 +34,13 @@ export const materials: Record<Story, Partial<Record<keyof Copy['links'], string
     soundtrack: 'https://youtube.com/playlist?list=PLddyk4m2Zu_N33durnmjtN9sY1xScWkCB',
   },
   consejo: {},
+  cop30: { gallery: '/galeria?album=cop30' },
   lima: {},
   bogota: {
     gallery: '/galeria?album=laris', video: 'https://lnkd.in/p/e_E4TYEJ',
     gathering: 'https://regenerativo.org/laris/',
   },
-  quito: {
-    gallery: '/galeria?album=quito', video: 'https://lnkd.in/p/e-aE3Ub5',
-    gathering: '/quito', agenda: '/quito/agenda', speakers: '/quito/speakers',
-  },
+  quito: { gallery: '/galeria?album=quito' },
   tanusas: { gallery: '/galeria?album=tanusas', gathering: '/tanusas', agenda: '/tanusas/agenda' },
 };
 
@@ -52,3 +51,11 @@ export const platforms = {
 };
 
 export const ease = [0.22, 1, 0.36, 1] as const;
+
+/**
+ * El vídeo de una parada, sacado de la galería (`page.tsx`): en producción del
+ * bucket, en local de `public/img`. La ficha enseña su portada y lo abre a
+ * pantalla completa (`Film`).
+ */
+export type Video = { src: string; poster: string; title: string };
+export type Videos = Partial<Record<Stop, Video>>;

@@ -32,6 +32,7 @@ tmp/
 /public/img/Quito/
 /public/img/Tanusas/
 /public/img/Laris/
+/public/img/COP30/
 # Los informes en PDF viven en R2 (`npm run informes:subir:send`): pesan decenas de MB.
 /public/informes/
 .vercel
