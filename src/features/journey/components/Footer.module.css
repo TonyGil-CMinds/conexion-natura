@@ -210,3 +210,36 @@
   .rights { order: 1; margin: 0; justify-self: auto; translate: none; }
   .legal { justify-self: auto; gap: 2em; }
 }
+
+/*
+ * En vertical el pie ocupa la pantalla: socios y línea de abajo bajan al final
+ * y el colibrí crece con el alto que queda libre (`--free`; abajo van unos
+ * 15rem), sin pasar de lo que deja leer las letras.
+ *
+ * Su ventana (`--bh` de alto) guarda la proporción del recorte de Figma y se
+ * coloca respecto a las letras: su ojo, al 29,6 % de la ventana, queda en el pie
+ * de las letras (61,56 % del lienzo), y el pico sube por delante de la I. El
+ * conjunto, de la punta del pico al pie del colibrí, se centra en el alto libre
+ * bajando el lienzo (`--lift`).
+ *
+ * El teléfono en horizontal sigue con el pie a la medida de su contenido.
+ */
+@media (max-aspect-ratio: 6/5) {
+  .hero {
+    --free: calc(100svh - 15rem);
+    --bh: min(var(--fw) * 1.16, var(--free) * .8);
+    --lift: max(0px, calc((var(--free) - var(--bh)) / 2 - var(--fh) * .6156 + var(--bh) * .296));
+    min-height: 100svh;
+    /* Lo de abajo nunca sube por encima del cuerpo del colibrí, solo de su desvanecido. */
+    padding-top: calc(var(--lift) + var(--fh) * .6156 + var(--bh) * .504);
+  }
+  .frame { top: var(--lift); }
+  .bird {
+    top: calc(var(--fh) * .6156 - var(--bh) * .296);
+    bottom: auto;
+    left: calc(var(--fw) * .5289 - var(--bh) * .3056);
+    width: calc(var(--bh) * .6113);
+    height: var(--bh);
+  }
+  .partners { margin-top: auto; }
+}
