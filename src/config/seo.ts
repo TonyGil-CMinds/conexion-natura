@@ -8,16 +8,20 @@ import type { Locale } from '@/i18n';
  * abre al pulsar.
  *
  * Van como ruta relativa: `metadataBase` —que el layout raíz fija en `SITE_URL`—
- * las convierte en absolutas, que es lo que exigen las redes.
+ * las convierte en absolutas, que es lo que exigen las redes. Cada una lleva su
+ * medida real, para no leerla en cada página: no son todas iguales.
+ *
+ * La del sitio es el frame `og-image` del Figma de marcas, pero no su export
+ * tal cual: allí el lema dice «Cumunidad». Cambiarla es cambiar también la ruta,
+ * porque las redes guardan la imagen por URL.
  */
 export const OG_IMAGES = {
-  site: '/og-image.png',
-  tanusas: '/og-image-tanusas.png',
-  quito: '/og-image.ceibaquito.png',
-} as const;
+  site: { url: '/og-image.jpg', width: 1200, height: 680 },
+  tanusas: { url: '/og-image-tanusas.png', width: 1280, height: 720 },
+  quito: { url: '/og-image.ceibaquito.png', width: 1280, height: 720 },
+} as const satisfies Record<string, OgImage>;
 
-/** Medida real de los tres archivos. Va aquí para no leerla en cada página. */
-const OG_SIZE = { width: 1280, height: 720 };
+type OgImage = { url: string; width?: number; height?: number };
 
 /** El idioma, en la forma que espera Open Graph. */
 const OG_LOCALE: Record<Locale, string> = { es: 'es_ES', en: 'en_US' };
@@ -32,7 +36,7 @@ type Input = {
    * Por omisión la del sitio; el retiro pasa la suya. La galería pasa la foto
    * compartida, con sus medidas: no son las de las imágenes de marca.
    */
-  image?: string | { url: string; width?: number; height?: number };
+  image?: OgImage;
 };
 
 /**
@@ -47,8 +51,7 @@ type Input = {
  * etiqueta `<title>`, y no alcanza a `og:title`.
  */
 export function socialMeta({ title, description, locale, siteName, image }: Input): Metadata {
-  const { url, ...size } =
-    typeof image === 'object' ? image : { url: image ?? OG_IMAGES.site, ...OG_SIZE };
+  const { url, ...size } = image ?? OG_IMAGES.site;
 
   return {
     openGraph: {
