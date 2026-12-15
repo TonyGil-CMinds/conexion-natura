@@ -1,39 +1,43 @@
 /*
- * El canto de la pantalla, nítido en sus `--edge` y difuminado hacia dentro hasta
- * `--haze`. La máscara suma un fundido por lado. Por debajo gira un cuadrado con
- * el degradado cónico, mayor que la diagonal de la pantalla para no dejar
- * esquinas sin pintar en ningún ángulo. Va por encima de la barra y por debajo
- * del dock, que llega después con el mismo `z-index`.
+ * Una sola capa, como el original: el degradado ocupa la pantalla con las
+ * esquinas redondeadas, y encima va un velo a 2 px del canto con un desenfoque
+ * de 24 px (el `blur-xl`). Aquel velo era opaco y tapaba la página; aquí es una
+ * máscara que lo resta (`exclude`), así que se ve la luz en el canto —a medias
+ * justo en el borde, como en el original— y se apaga hacia dentro.
+ *
+ * El velo es un SVG sin medidas: toma las de la capa, y sus porcentajes y su
+ * desenfoque en píxeles se resuelven a ese tamaño, sin estirarse.
  */
+@property --onair-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
 .glow {
-  --edge: 2px;
-  --haze: clamp(1.75rem, 4.5vmin, 3.5rem);
-  --solid: var(--journey-ink);
-  --soft: color-mix(in srgb, var(--journey-ink) 50%, transparent);
+  --radius: 1.25rem;
+  --cover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='b' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='24'/%3E%3C/filter%3E%3Crect x='2' y='2' rx='18' style='width:calc(100%25 - 4px);height:calc(100%25 - 4px)' filter='url(%23b)'/%3E%3C/svg%3E");
   position: fixed;
   inset: 0;
   z-index: var(--z-header);
-  overflow: hidden;
+  border-radius: var(--radius);
   pointer-events: none;
-  mask-image:
-    linear-gradient(to bottom, var(--solid) var(--edge), var(--soft) var(--edge), transparent var(--haze)),
-    linear-gradient(to top, var(--solid) var(--edge), var(--soft) var(--edge), transparent var(--haze)),
-    linear-gradient(to right, var(--solid) var(--edge), var(--soft) var(--edge), transparent var(--haze)),
-    linear-gradient(to left, var(--solid) var(--edge), var(--soft) var(--edge), transparent var(--haze));
-}
-.spin {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 142vmax;
-  aspect-ratio: 1;
-  margin: -71vmax 0 0 -71vmax;
-  background: conic-gradient(var(--raices-lime), var(--raices-sun), var(--raices-orange), var(--raices-glow), var(--raices-lime));
+  background: linear-gradient(var(--onair-angle), var(--raices-lime), var(--raices-sun), var(--raices-orange), var(--raices-glow));
   animation: turn 5s linear infinite;
+  mask-image: linear-gradient(var(--journey-ink) 0 0), var(--cover);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
 }
 @keyframes turn {
-  to { rotate: 1turn; }
+  to { --onair-angle: 360deg; }
+}
+/* En una pantalla estrecha, la luz entra menos. */
+@media (max-width: 800px) {
+  .glow {
+    --cover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='b' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='16'/%3E%3C/filter%3E%3Crect x='2' y='2' rx='18' style='width:calc(100%25 - 4px);height:calc(100%25 - 4px)' filter='url(%23b)'/%3E%3C/svg%3E");
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .spin { animation: none; }
+  .glow { animation: none; }
 }
