@@ -1,0 +1,39 @@
+/*
+ * El canto de la pantalla, nítido en sus `--edge` y difuminado hacia dentro hasta
+ * `--haze`. La máscara suma un fundido por lado. Por debajo gira un cuadrado con
+ * el degradado cónico, mayor que la diagonal de la pantalla para no dejar
+ * esquinas sin pintar en ningún ángulo. Va por encima de la barra y por debajo
+ * del dock, que llega después con el mismo `z-index`.
+ */
+.glow {
+  --edge: 2px;
+  --haze: clamp(1.75rem, 4.5vmin, 3.5rem);
+  --solid: var(--journey-ink);
+  --soft: color-mix(in srgb, var(--journey-ink) 50%, transparent);
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-header);
+  overflow: hidden;
+  pointer-events: none;
+  mask-image:
+    linear-gradient(to bottom, var(--solid) var(--edge), var(--soft) var(--edge), transparent var(--haze)),
+    linear-gradient(to top, var(--solid) var(--edge), var(--soft) var(--edge), transparent var(--haze)),
+    linear-gradient(to right, var(--solid) var(--edge), var(--soft) var(--edge), transparent var(--haze)),
+    linear-gradient(to left, var(--solid) var(--edge), var(--soft) var(--edge), transparent var(--haze));
+}
+.spin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 142vmax;
+  aspect-ratio: 1;
+  margin: -71vmax 0 0 -71vmax;
+  background: conic-gradient(var(--raices-lime), var(--raices-sun), var(--raices-orange), var(--raices-glow), var(--raices-lime));
+  animation: turn 5s linear infinite;
+}
+@keyframes turn {
+  to { rotate: 1turn; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin { animation: none; }
+}

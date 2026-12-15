@@ -4,7 +4,7 @@
  * Colores, letras y piezas vienen del sistema del podcast en Figma.
  */
 .podcast {
-  background: radial-gradient(ellipse at 15% 46%, var(--journey-deep), transparent 52%), var(--journey-forest);
+  background: var(--journey-forest);
   padding: calc(var(--journey-bar) + 5vh) 7vw 12vh;
   display: grid;
   grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
@@ -88,6 +88,20 @@
 /* La galleta del disco, algo mayor que la silueta de la cara: al girar asoma por detrás. */
 .orbit .blob { inset: -5%; width: 110%; height: 110%; }
 /*
+ * La galleta del dock va en degradado, de oliva arriba a lima abajo. Gira la
+ * silueta (la máscara de `.orbit`) y no la luz: `.paint` gira al revés a la par
+ * (`useSpin`), así que la luz se queda arriba.
+ */
+.tinted {
+  inset: -5%;
+  mask: var(--cookie) center / contain no-repeat;
+}
+.paint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(color-mix(in srgb, var(--raices-lime) 30%, var(--raices-olive)), var(--raices-lime) 70%);
+}
+/*
  * La cara se recorta con la galleta por abajo y queda libre por arriba: la
  * cabeza asoma sobre las ondas, como en las piezas del podcast. Las dos capas
  * de la máscara se suman.
@@ -167,23 +181,28 @@
  * El dock: el reproductor en pequeño, abajo, cuando el grande sale de la
  * pantalla con algo sonando. Centrado con márgenes y no con `translate`: Framer
  * escribe el `transform` al subirlo y bajarlo.
+ *
+ * Su forma es la del Figma (Frame 15408): tarjeta tinta con filete lima, disco
+ * en degradado y el botón de cerrar como un cuadro lima. Todo se mide desde el
+ * disco (`--d`) con las proporciones del diseño, donde el disco mide 95 de 172
+ * de alto y 441 de ancho.
  */
 .dock {
+  --d: 3.75rem;
   position: fixed;
   z-index: var(--z-header);
   left: 0;
   right: 0;
   bottom: max(1rem, env(safe-area-inset-bottom));
   margin-inline: auto;
-  width: min(calc(100% - 2rem), 15rem);
+  width: min(calc(100% - 2rem), calc(var(--d) * 441 / 95));
   display: flex;
   align-items: center;
-  gap: .625rem;
-  padding: .35rem .3rem .35rem .35rem;
-  border: 1px solid color-mix(in srgb, var(--raices-lime) 40%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--journey-forest) 86%, transparent);
-  backdrop-filter: blur(16px);
+  gap: calc(var(--d) * .22);
+  padding: calc(var(--d) * .4) calc(var(--d) * .23) calc(var(--d) * .4) calc(var(--d) * .25);
+  border: 1px solid var(--raices-lime);
+  border-radius: calc(var(--d) * .42);
+  background: var(--journey-ink);
   box-shadow: 0 1.5rem 3rem -1rem var(--glass);
 }
 .marquee {
@@ -204,21 +223,30 @@
 .marquee[data-moving='true'] > span > span { flex-shrink: 0; overflow: visible; }
 .marquee[data-moving='true'] > span > span + span { display: block; }
 .dock .seek { gap: .375rem; font-size: .7rem; }
-.disc.small { width: 3.25rem; }
-.small .cue { width: 1.75rem; height: 1.75rem; margin: -.875rem 0 0 -.875rem; }
-.small[data-playing='true'] .cue { width: 1.25rem; height: 1.25rem; margin: -.625rem 0 0 -.625rem; }
+.disc.small { width: var(--d); }
+.small .cue {
+  --cue: calc(var(--d) * .47);
+  width: var(--cue);
+  height: var(--cue);
+  margin: calc(var(--cue) / -2) 0 0 calc(var(--cue) / -2);
+  background: var(--raices-glow);
+  box-shadow: 0 0 0 2px var(--journey-ink);
+}
+.small[data-playing='true'] .cue { --cue: calc(var(--d) * .4); left: 88%; top: 88%; margin: calc(var(--cue) / -2) 0 0 calc(var(--cue) / -2); width: var(--cue); height: var(--cue); }
+.small:hover .cue { background: var(--raices-sun); }
 .small .cue svg { width: 11px; height: 11px; }
 .close {
   flex-shrink: 0;
-  width: 1.75rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
+  width: calc(var(--d) * .7);
+  height: calc(var(--d) * .58);
+  border-radius: calc(var(--d) * .15);
   display: grid;
   place-items: center;
-  opacity: .7;
-  transition: opacity .25s, background-color .25s;
+  color: var(--raices-ink);
+  background: var(--raices-lime);
+  transition: background-color .25s;
 }
-.close:hover { opacity: 1; background: color-mix(in srgb, var(--journey-sap) 10%, transparent); }
+.close:hover { background: var(--raices-glow); }
 /* En escritorio, a la esquina de abajo a la derecha: no tapa el centro de lo que se lee. */
 @media (min-width: 801px) and (min-height: 591px) {
   .dock {

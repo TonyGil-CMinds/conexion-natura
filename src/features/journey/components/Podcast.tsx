@@ -6,6 +6,7 @@ import { episodes, type EpisodeId, type Portrait } from '../config/episodes';
 import { ease, platforms, type Copy } from '../config/journey';
 import { useInOut } from '../hooks/useInOut';
 import { Icon } from './Icon';
+import { OnAir } from './OnAir';
 import { RaicesBadge, RaicesLogo } from './RaicesLogo';
 import { SocialIcon } from './SocialIcon';
 import { Waveform } from './Waveform';
@@ -116,19 +117,24 @@ function useReel(list: RefObject<HTMLOListElement | null>) {
 
 /**
  * La mancha del disco gira como un vinilo mientras suena. No se para en seco:
- * se anima la velocidad del giro, que arranca y frena con inercia.
+ * se anima la velocidad del giro, que arranca y frena con inercia. `still` gira
+ * al revés a la par, y así se queda quieto dentro de lo que gira: es la luz del
+ * degradado del dock, que no debe dar vueltas con la silueta.
  */
-function useSpin(target: RefObject<HTMLElement | null>, playing: boolean) {
-  const spin = useRef<gsap.core.Tween | null>(null);
+function useSpin(target: RefObject<HTMLElement | null>, playing: boolean, still?: RefObject<HTMLElement | null>) {
+  const spin = useRef<gsap.core.Timeline | null>(null);
 
   useLayoutEffect(() => {
     const media = gsap.matchMedia();
     media.add('(prefers-reduced-motion: no-preference)', () => {
-      spin.current = gsap.to(target.current, { rotation: '+=360', duration: 16, ease: 'none', repeat: -1 }).timeScale(0);
+      const turn = { duration: 16, ease: 'none' };
+      const timeline = gsap.timeline({ repeat: -1 }).to(target.current, { rotation: '+=360', ...turn }, 0);
+      if (still?.current) timeline.to(still.current, { rotation: '-=360', ...turn }, 0);
+      spin.current = timeline.timeScale(0);
       return () => { spin.current = null; };
     });
     return () => media.revert();
-  }, [target]);
+  }, [target, still]);
 
   useEffect(() => {
     if (spin.current) gsap.to(spin.current, { timeScale: playing ? 1 : 0, duration: playing ? 1.4 : 1, ease: 'power2.inOut', overwrite: true });
@@ -233,6 +239,8 @@ type DiscProps = {
   landing: number;
   label: string;
   className?: string;
+  /** La galleta en degradado, como en el dock del diseño, en vez de lima plana. */
+  tinted?: boolean;
   onClick: () => void;
 };
 
@@ -241,15 +249,18 @@ type DiscProps = {
  * cara nueva entra con un muelle cuando aterriza la que vuela desde la píldora
  * (`landing`); el icono de reproducir y pausar gira al cambiar.
  */
-function Disc({ ref, id, portrait, playing, landing, label, className, onClick }: DiscProps) {
+function Disc({ ref, id, portrait, playing, landing, label, className, tinted, onClick }: DiscProps) {
   const orbit = useRef<HTMLSpanElement>(null);
-  useSpin(orbit, playing);
+  const paint = useRef<HTMLSpanElement>(null);
+  useSpin(orbit, playing, paint);
   return (
     <button ref={ref} type="button" className={`${s.disc} ${className ?? ''}`} data-playing={playing}
       aria-label={label} onClick={onClick}>
       <span className={s.lens}>
-        <span ref={orbit} className={s.orbit}>
-          <Image className={s.blob} src="/journey/raices/blob-lime.svg" alt="" width={602} height={602} />
+        <span ref={orbit} className={`${s.orbit} ${tinted ? s.tinted : ''}`}>
+          {tinted
+            ? <span ref={paint} className={s.paint} />
+            : <Image className={s.blob} src="/journey/raices/blob-lime.svg" alt="" width={602} height={602} />}
         </span>
         <AnimatePresence initial={false}>
           <motion.span key={id} className={s.sitter}
@@ -379,13 +390,14 @@ export function Podcast({ copy }: { copy: Copy['podcast'] }) {
         {failed && <p className={s.alert} role="alert">{copy.failed}</p>}
         <a className={s.credits} href={CREDIT_HREF} target="_blank" rel="noreferrer">{copy.credit}</a>
       </div>
+      <OnAir on={playing} />
       <AnimatePresence>
         {started && !inView && (
           <motion.div className={s.dock} role="region" aria-label={copy.player} data-playing={playing}
             initial={{ y: '140%', opacity: 0 }} animate={{ y: '0%', opacity: 1 }} exit={{ y: '140%', opacity: 0 }}
             transition={{ type: 'spring', stiffness: 260, damping: 26 }}>
             <Disc ref={dockDisc} id={episode.id} portrait={portrait} playing={playing} landing={landing}
-              className={s.small} label={playing ? copy.pause : copy.play} onClick={() => toggle(index)} />
+              className={s.small} tinted label={playing ? copy.pause : copy.play} onClick={() => toggle(index)} />
             <div className={s.now}>
               <Marquee text={index ? episode.title : copy.prologue} lang={index ? 'es' : undefined} />
               <div className={s.seek}>
